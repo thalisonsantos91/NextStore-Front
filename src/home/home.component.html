@@ -8,6 +8,7 @@
   <div *ngIf="error()" class="text-danger text-center my-4">{{ error() }}</div>
 
   <div class="products py-3" *ngIf="!loading() && !error()">
-    <app-products [products]="produtos()"></app-products>
+    <div class="products-wrapper"> <app-products [products]="produtos()"></app-products>
+    </div>
   </div>
 </div>

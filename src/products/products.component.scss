@@ -1,13 +1,14 @@
-/* src/app/products/products.component.scss */
 
-.products-grid { // O novo wrapper flexível
+.products-grid {
     display: flex;
-    flex-wrap: nowrap;     // IMPEDE que os itens quebrem a linha
-    overflow-x: auto;      // Adiciona scroll horizontal se os itens excederem a largura
-    -webkit-overflow-scrolling: touch; // Melhoria para scroll em dispositivos touch
-    gap: 1.5rem;           // Espaçamento entre os itens
-    
-    // Opcional: Estilo da barra de scroll (customização)
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    // Remove `gap` daqui. O espaçamento será feito com margens nos itens.
+    // gap: 1.5rem; 
+  
+    padding-bottom: 1rem; // Para a barra de scroll
+  
     &::-webkit-scrollbar {
       height: 8px;
     }
@@ -28,13 +29,20 @@
   }
   
   .product-item {
-    flex: 0 0 auto; // NÃO CRESCE, NÃO ENCOLHE, largura automática
-    min-width: 280px; // Largura mínima para cada card, empurra o scroll
-    max-width: 320px; // Largura máxima opcional para evitar cards muito largos
-    // Você pode ajustar a min-width para o tamanho ideal dos seus cards
+    flex: 0 0 auto;
+    min-width: 280px;
+    max-width: 320px;
     
-    // Se quiser manter o espaçamento uniforme mesmo quando não há scroll:
-    // margin-right: 1.5rem; // Pode ser alternativo ao gap no .products-grid
+    // Adiciona espaçamento entre os itens
+    margin-right: 1.5rem; 
+  
+    // Ajuste para o último item para não ter margem extra
+    &:last-child {
+      margin-right: 0;
+    }
+    
+    // Opcional: Para alinhamento perfeito quando centralizado
+    // Se o products-grid tiver um padding, pode ajustar aqui.
   }
   
   

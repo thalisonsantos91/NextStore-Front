@@ -5,7 +5,7 @@
 }
 
 .secao {
-  margin-bottom: 2rem; // Adicionado para dar espaço abaixo do cabeçalho
+  margin-bottom: 2rem;
   h2 {
     font-size: 2.5rem;
     font-weight: bold;
@@ -17,12 +17,19 @@
   }
 }
 
-// O .products aqui apenas serve como um wrapper visual ou para margens
-// As regras de flexbox e scroll foram movidas para .products-grid em products.component.scss
 .products {
-  padding-bottom: 1rem; // Ainda pode ser útil para espaçamento com a barra de scroll
-  margin-left: -0.75rem; // Compensar o padding do container para full-width scroll
-  margin-right: -0.75rem;
-  padding-left: 0.75rem;
-  padding-right: 0.75rem;
+  padding-bottom: 1rem;
+  // Apenas a div que envolve o wrapper para centralização.
+  // Será o pai que centraliza o conteúdo
+  display: flex;
+  justify-content: center; // Centraliza o .products-wrapper horizontalmente
+  // removemos o margin/padding negativo se não precisar de full-width
+}
+
+.products-wrapper {
+  // Este wrapper vai ter sua largura ajustada pelos produtos internos
+  // e será centralizado pelo `.products` pai.
+  // Quando os produtos excederem a largura, ele se expandirá e o scroll
+  // será ativado no `products-grid`.
+  max-width: 100%; // Garante que ele não ultrapasse o pai
 }
