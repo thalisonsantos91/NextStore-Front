@@ -1,0 +1,12 @@
+<div class="col-sm-4" *ngFor="let produto of products">
+    <div class="card custom-card">
+      <div class="card-img-wrapper">
+        <img class="card-img-top" [src]="produto.image" [alt]="produto.name" /> 
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">{{ produto.name }}</h4>          
+        <p class="preco">{{ produto.price }} 
+        <button type="button" class="btn btn-primary">Comprar</button>
+      </div>
+    </div>
+  </div>
