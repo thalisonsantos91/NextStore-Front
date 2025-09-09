@@ -1,10 +1,13 @@
 <div class="container home">
-  <div class="secao">
+  <div class="secao mb-4">
     <h2 class="text-center">Produtos em Destaque</h2>
     <h5 class="text-center">Seleção especial com descontos imperdíveis</h5>
   </div>
-  
-  <div class="row">
-    <app-product></app-product>
+
+  <div *ngIf="loading()" class="text-center my-4">Carregando produtos...</div>
+  <div *ngIf="error()" class="text-danger text-center my-4">{{ error() }}</div>
+
+  <div class="products py-3" *ngIf="!loading() && !error()">
+    <app-products [products]="produtos()"></app-products>
   </div>
 </div>
