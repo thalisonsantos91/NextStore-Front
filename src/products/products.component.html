@@ -1,12 +1,17 @@
-<div class="products-grid"> <div class="product-item" *ngFor="let produto of products"> <div class="card custom-card">
-  <div class="card-img-wrapper">
-    <img class="card-img-top" [src]="produto.image" [alt]="produto.name" />
+<div class="products-grid">
+  <div class="product-item" *ngFor="let produto of products">
+    <div class="card custom-card">
+      <div class="card-img-wrapper">             
+        <img class="card-img-top" [src]="produto.image" [alt]="produto.name" />
+      </div>
+      <div class="card-body">
+        <h4 class="card-title">{{ produto.name }}</h4>        
+        <div class="price-container">
+          <p class="preco">{{ produto.price | currency:'BRL' }}</p>
+        </div>
+        
+        <button type="button" class="btn btn-primary">Comprar</button>
+      </div>
+    </div>
   </div>
-  <div class="card-body">
-    <h4 class="card-title">{{ produto.name }}</h4>
-    <p class="preco">{{ produto.price | currency:'BRL' }}</p>
-    <button type="button" class="btn btn-primary">Comprar</button>
-  </div>
-</div>
-</div>
 </div>

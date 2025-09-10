@@ -1,69 +1,49 @@
 
 .home {
-  margin-top: 5rem;
-  margin-bottom: 5rem;
+  margin-top: 9rem;
+  margin-bottom: 4rem;
 }
 
 .secao {
   margin-bottom: 2rem;
-  h2 {
-    font-size: 2.5rem;
-    font-weight: bold;
-    color: #333;
-  }
-  h5 {
-    font-size: 1.2rem;
-    color: #666;
-  }
 }
 
-// .BtnBuscarProdutos{
-//   width: 30%;
-//   font-weight: 500;
-//   font-size: 1rem;
-//   line-height: 1.25rem;
-//   padding: .6rem;
-//   border-radius: 8px;
-//   margin-top: 1rem;
-//   margin: auto 
-// }
+.secao h2 {
+  font-size: 2.25rem; 
+  font-weight: 700;
+  color: #1e293b;
+}
 
-.BtnBuscarProdutos {  
-  // Larguras responsivas usando classes Bootstrap no CSS
-  // (Isso é uma alternativa a colocar col-md-4 no HTML do botão, depende da sua preferência)
-  max-width: 300px; // Largura máxima para o botão em telas maiores
-  width: 100%; 
-  margin-top: 3rem;    // Ocupa 100% da largura disponível em telas menores
-  
+.secao h5 {
+  font-size: 1.125rem; 
+  color: #64748b;
+  margin-top: 0.5rem;
+}
+
+.BtnBuscarProdutos {
+  max-width: 300px;
+  width: 100%;
   font-weight: 500;
   font-size: 1rem;
-  line-height: 1.25rem;
-  padding: .8rem 1.5rem; // Mais padding para um visual mais robusto
+  padding: 0.8rem 1.5rem;
   border-radius: 8px;
-  // margin-top: 1rem; // Já temos mt-4 do Bootstrap no container, então podemos remover aqui se quisermos  
-  // Se quiser mudar a cor, sombra, etc.
-  background-color: #007bff; // Exemplo de cor azul primária
-  border-color: #007bff;
-  &:hover {
-    background-color: #0056b3;
-    border-color: #0056b3;
-  }
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1); // Leve sombra
+  
+  background-color: #1A6EF4;
+  border-color: #1A6EF4;
+  
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease-in-out;
+}
+
+.BtnBuscarProdutos:hover {
+  background-color: #1459C5;
+  border-color: #1459C5;
+  transform: translateY(-2px); 
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
 .products {
-  padding-bottom: 1rem;
-  // Apenas a div que envolve o wrapper para centralização.
-  // Será o pai que centraliza o conteúdo
   display: flex;
-  justify-content: center; // Centraliza o .products-wrapper horizontalmente
-  // removemos o margin/padding negativo se não precisar de full-width
+  justify-content: center;
 }
 
-.products-wrapper {
-  // Este wrapper vai ter sua largura ajustada pelos produtos internos
-  // e será centralizado pelo `.products` pai.
-  // Quando os produtos excederem a largura, ele se expandirá e o scroll
-  // será ativado no `products-grid`.
-  max-width: 100%; // Garante que ele não ultrapasse o pai
-}
