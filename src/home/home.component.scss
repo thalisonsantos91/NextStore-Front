@@ -1,7 +1,7 @@
-/* home.component.scss */
 
 .home {
-  margin-top: 70px;
+  margin-top: 5rem;
+  margin-bottom: 5rem;
 }
 
 .secao {
@@ -15,6 +15,40 @@
     font-size: 1.2rem;
     color: #666;
   }
+}
+
+// .BtnBuscarProdutos{
+//   width: 30%;
+//   font-weight: 500;
+//   font-size: 1rem;
+//   line-height: 1.25rem;
+//   padding: .6rem;
+//   border-radius: 8px;
+//   margin-top: 1rem;
+//   margin: auto 
+// }
+
+.BtnBuscarProdutos {  
+  // Larguras responsivas usando classes Bootstrap no CSS
+  // (Isso é uma alternativa a colocar col-md-4 no HTML do botão, depende da sua preferência)
+  max-width: 300px; // Largura máxima para o botão em telas maiores
+  width: 100%; 
+  margin-top: 3rem;    // Ocupa 100% da largura disponível em telas menores
+  
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.25rem;
+  padding: .8rem 1.5rem; // Mais padding para um visual mais robusto
+  border-radius: 8px;
+  // margin-top: 1rem; // Já temos mt-4 do Bootstrap no container, então podemos remover aqui se quisermos  
+  // Se quiser mudar a cor, sombra, etc.
+  background-color: #007bff; // Exemplo de cor azul primária
+  border-color: #007bff;
+  &:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+  }
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); // Leve sombra
 }
 
 .products {
