@@ -2,13 +2,12 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Product } from '../app/models/product.model';
 import { ProductApiService } from '../app/services/product-api.service';
-import { ProductsComponent } from '../products/products.component';
 import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, ProductsComponent],
+  imports: [CommonModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
@@ -18,6 +17,7 @@ export class HomeComponent implements OnInit {
   error = signal('');
 
   constructor(private productService: ProductApiService) { }
+  products: Product[] = [];
 
   ngOnInit(): void {
     this.fetchProducts();
