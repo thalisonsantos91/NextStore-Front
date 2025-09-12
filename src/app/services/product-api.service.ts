@@ -37,5 +37,22 @@ export class ProductApiService {
     .set('_t', new Date().getTime().toString());
 
     return this.http.get<ApiResponse<Product[]>>(`${this.apiUrl}/GetProducts`, { params });
-  }  
+  } 
+
+  
+  // getProductss(
+  //   pageNumber: number = 1,
+  //   pageSize: number = 10
+  // ): Observable<ApiResponse<Product[]>> {
+    
+  //   let params = new HttpParams()
+  //     .set('PageNumber', pageNumber)
+  //     .set('PageSize', pageSize)
+  //     .set('_t', Date.now());
+
+  //   return this.http.get<ApiResponse<Product[]>>(
+  //     `${this.apiUrl}/GetProducts`,
+  //     { params }
+  //   );
+  // }
 }

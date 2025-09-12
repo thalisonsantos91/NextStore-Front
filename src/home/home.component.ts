@@ -11,34 +11,39 @@ import { finalize } from 'rxjs/operators';
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
+
 export class HomeComponent implements OnInit {
-  produtos = signal<Product[]>([]);
+  products = signal<Product[]>([]);
   loading = signal(false);
   error = signal('');
 
   constructor(private productService: ProductApiService) { }
-  products: Product[] = [];
 
   ngOnInit(): void {
     this.fetchProducts();
   }
 
+  //trocar esse por um metodo que pegue apenas os produtos em destaque
+  
   fetchProducts(): void {
     this.loading.set(true);
     this.error.set('');
-    this.productService.getProducts().pipe(
-      finalize(() => this.loading.set(false))
-    ).subscribe({
-      next: (response) => {
-        if (response && response.success && Array.isArray(response.data)) {
-          this.produtos.set(response.data);
-        } else {
-          this.error.set('Formato de dados inválido da API.');
+
+    this.productService
+      .getProducts()
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (response) => {
+          if (response.success && Array.isArray(response.data)) {
+            this.products.set(response.data); 
+          } else {
+            this.error.set('Formato de dados inválido da API.');
+          }
+        },
+        error: () => {
+          this.error.set('Erro ao carregar produtos');
         }
-      },
-      error: (err) => {
-        this.error.set('Erro ao carregar produtos');
-      }
-    });
+      });
   }
 }
+
