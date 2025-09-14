@@ -3,30 +3,25 @@
     <h2 class="text-center">Produtos em Destaque</h2>
     <h5 class="text-center">Seleção especial com descontos imperdíveis</h5>
   </div>
-
-  <div *ngIf="loading()" class="text-center my-4">Carregando produtos...</div>
-  <div *ngIf="error()" class="text-danger text-center my-4">{{ error() }}</div>
-
-  <div class="products py-3" *ngIf="!loading() && !error()">
+  <div class="products py-3">
     <div class="products-grid">
-  <div class="product-item" *ngFor="let produto of products()">
-    <div class="card custom-card">
-      <div class="card-img-wrapper">             
-        <img class="card-img-top" [src]="produto.image" [alt]="produto.name" />
-      </div>
-      <div class="card-body">
-        <h4 class="card-title">{{ produto.name }}</h4>        
-        <div class="price-container">
-          <p class="preco">{{ produto.price | currency:'BRL' }}</p>
+      <div class="product-item" *ngFor="let produto of products()">
+        <div class="card custom-card">
+          <div class="card-img-wrapper">
+            <img class="card-img-top" [src]="produto.image" [alt]="produto.name" />
+          </div>
+          <div class="card-body">
+            <h4 class="card-title">{{ produto.name }}</h4>
+            <div class="price-container">
+              <p class="preco">{{ produto.price | currency:'BRL' }}</p>
+            </div>
+
+            <button type="button" class="btn btn-primary">Comprar</button>
+          </div>
         </div>
-        
-        <button type="button" class="btn btn-primary">Comprar</button>
       </div>
     </div>
   </div>
-</div>
-  </div>
-
   <div class="button-container text-center mt-4 mb-5">
     <button type="button" class="btn btn-primary BtnBuscarProdutos">Ver Todos os Produtos</button>
   </div>

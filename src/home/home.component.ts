@@ -20,17 +20,15 @@ export class HomeComponent implements OnInit {
   constructor(private productService: ProductApiService) { }
 
   ngOnInit(): void {
-    this.fetchProducts();
+    this.searchFeaturedProducts();
   }
-
-  //trocar esse por um metodo que pegue apenas os produtos em destaque
   
-  fetchProducts(): void {
+  searchFeaturedProducts(): void {
     this.loading.set(true);
     this.error.set('');
 
     this.productService
-      .getProducts()
+      .SearchByHighlights()
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (response) => {

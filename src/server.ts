@@ -25,22 +25,6 @@ const angularApp = new AngularNodeAppEngine();
  * });
  * ```
  */
-
-/**
- * Serve static files from /browser
- */
-
-// app.get('api/product/GetProducts',(req, res)=>{
-
-//   req.body;
-
-// });
-
-
-
-
-
-
 app.use(
   express.static(browserDistFolder, {
     maxAge: '1y',
