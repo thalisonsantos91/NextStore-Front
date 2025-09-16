@@ -1,8 +1,12 @@
+import { Category } from "../enums/category.enum";
+
 export interface Product  {
     id: string,
     name: string,
     price: string,
     image: string,
-    active: boolean,
+    status: boolean,
+    category: Category,
+    stock: number,
     isFeatured: boolean,
 }
