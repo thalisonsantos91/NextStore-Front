@@ -1,0 +1,19 @@
+.formfield {
+    width: 400px;
+    margin-top: 5px;
+    height: 75px;
+}
+
+.example-right-align {
+    text-align: right;
+    margin-right: 8px;
+}
+
+input.example-right-align::-webkit-outer-spin-button,
+input.example-right-align::-webkit-inner-spin-button {
+  display: none;
+}
+
+input.example-right-align {
+  -moz-appearance: textfield;
+}

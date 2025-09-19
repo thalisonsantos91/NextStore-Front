@@ -59,4 +59,11 @@ export class ProductApiService {
       { params }
     );
   }
+
+  UpdateProduct(product: Product): Observable<ApiResponse<Product>> {
+    return this.http.put<ApiResponse<Product>>(
+      `${this.apiUrl}/UpdateProduct/${product.id}`,
+      product
+    );
+  } 
 }
