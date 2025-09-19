@@ -22,20 +22,18 @@
       <tbody *ngIf="products().length> 0; else noProducts">
         <tr *ngFor="let product of products()">
           <td>{{ product.name }}</td>
-          <td>{{  getCategoryLabel(product.category)}}</td>
+          <td>{{ getCategoryLabel(product.category)}}</td>
           <td>{{ product.price | currency:'BRL' }}</td>
           <td>{{ product.stock }}</td>
           <td>
-            <span class="status-badge" [ngClass]="{
-              'status--active': product.status ? true : 'Ativo',
-              'status--inactive': product.status ? false : 'Inativo'
-            }">
-              {{ product.status }}
+            <span class="status-badge" [ngClass]="product.status ? 'status--active' : 'status--inactive'">
+              {{ product.status ? 'Ativo' : 'Inativo' }}
             </span>
           </td>
+
           <td class="actions-cell">
-          <button class="action-button btn-edit" title="Editar produto" (click)="editProduct(product)">            
-             <i class="fa-solid fa-pen-to-square"></i>
+            <button class="action-button btn-edit" title="Editar produto" (click)="editProduct(product)">
+              <i class="fa-solid fa-pen-to-square"></i>
             </button>
             <!-- <button class="action-button btn-delete" title="Excluir produto" (click)="deleteProduct(product.id)"> -->
             <button class="action-button btn-delete" title="Excluir produto">
