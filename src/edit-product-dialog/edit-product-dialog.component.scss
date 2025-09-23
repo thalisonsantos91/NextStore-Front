@@ -1,55 +1,67 @@
-:host ::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface {
+/* ==========================================================================
+   Estilos para o Diálogo de Edição de Produto
+   ========================================================================== */
+
+/* 1. Estiliza o painel principal do diálogo.
+  Usamos a classe que você definiu no `panelClass` para sobrescrever 
+  os estilos padrão do Angular Material de forma segura, sem `::ng-deep`.
+*/
+.custom-dialog-container .mat-mdc-dialog-container .mdc-dialog__surface {
   padding: 0 !important;
-  border-radius: 12px; 
+  border-radius: 16px !important; /* Bordas mais suaves e modernas */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important; /* Sombra profissional */
+  overflow: hidden; /* Garante que o conteúdo respeite as bordas arredondadas */
 }
 
+/* 2. Container interno do nosso componente.
+  Organiza os elementos (cabeçalho, conteúdo, ações) verticalmente.
+*/
+.edit-product-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3. Cabeçalho do Diálogo ('Editar Produto' e botão de fechar).
+*/
 .edit-product-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1rem 0rem 1rem;
-  
+  padding: 18px 24px 16px 24px; /* Espaçamento interno generoso */
+  /* A borda inferior foi removida para um design mais limpo */
 }
 
 .edit-product-header h2 {
-  margin: 0; 
-  font-size: 1.25rem;
+  margin: 0;
+  font-size: 1.35rem;
   font-weight: 500;
+  line-height: 1;
 }
 
+/* 4. Área principal do formulário.
+*/
 .edit-product-content {
-  padding: 1.5rem; 
+  padding: 8px 24px;
   display: flex;
   flex-direction: column;
-  gap: 1rem; 
+  gap: 16px; /* Espaço vertical entre os campos e seções do formulário */
 }
 
+/* 5. Layout em grid para os campos lado a lado.
+*/
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); 
-  gap: 1.5rem; 
+  grid-template-columns: repeat(2, 1fr); /* Duas colunas de tamanho igual */
+  gap: 20px; /* Espaço entre os campos no grid */
 }
 
-.full-width {
-  width: 100%;
-}
-
-
-.featured-product-toggle {
-  margin-top: 0.5rem;
-}
-
-
+/* 6. Rodapé com os botões de ação ('Cancelar', 'Atualizar').
+*/
 mat-dialog-actions {
-  padding: 1rem 1.5rem;
-  justify-content: flex-end;
+  padding: 16px 24px 24px 24px;
+  justify-content: flex-end; /* Alinha botões à direita */
 }
 
-
-::ng-deep .mat-mdc-form-field .mdc-notched-outline > * {
-  border-color: #e0e0e0 !important;
+mat-dialog-actions button {
+    margin-left: 8px;
 }
-::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline > * {
-  border-width: 2px !important; 
-}
-

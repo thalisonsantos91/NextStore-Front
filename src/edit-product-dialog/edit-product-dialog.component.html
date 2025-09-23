@@ -1,39 +1,55 @@
-<div class="container">
-  <button mat-icon-button mat-dialog-close style="float:right; margin:15px">
-    <mat-icon style="color:red">close</mat-icon>
-  </button>
+<div class="edit-product-container">
+  <div class="edit-product-header">
+    <h2 mat-dialog-title>Editar Produto</h2>
+    <button mat-icon-button mat-dialog-close>
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
 
-  <h2 mat-dialog-title>Edite o Produto</h2>
+  <mat-dialog-content class="edit-product-content">
+    
+    <div class="form-grid">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nome do Produto</mat-label>
+        <input matInput placeholder="Ex: Fone de Ouvido Wireless">
+      </mat-form-field>
 
-  <mat-dialog-content>
-    <mat-form-field class="formfield">
-      <mat-label>Nome</mat-label>
-      <input matInput placeholder="Nome do produto" />
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Preço (R$)</mat-label>
+        <input matInput type="number" placeholder="0.00">
+        <span matTextPrefix>&nbsp;</span>
+      </mat-form-field>
+    </div>
+
+    <div class="form-grid">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Categoria</mat-label>
+        <mat-select [(ngModel)]="data.product.category">
+          <mat-option *ngFor="let cat of categoryValues" [value]="cat">
+            {{ categoryLabels[cat] }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Estoque</mat-label>
+        <input matInput type="number" placeholder="0">
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>URL da Imagem</mat-label>
+      <input matInput placeholder="Ex: /assets/product-image.png">
     </mat-form-field>
 
-    <mat-form-field class="formfield">
-      <mat-label>Categoria</mat-label>
-      <input matInput placeholder="Categoria do produto" />
-    </mat-form-field>
+    <mat-slide-toggle class="featured-product-toggle" color="primary">
+      Produto em destaque
+    </mat-slide-toggle>
 
-    <mat-form-field floatLabel="always">
-      <mat-label>Preço</mat-label>
-      <input matInput type="number" class="example-right-align" placeholder="0" />
-      <span matTextPrefix>$&nbsp;</span>
-      <span matTextSuffix>.00</span>
-    </mat-form-field>
-
-    <mat-form-field floatLabel="always">
-      <mat-label>Estoque</mat-label>
-      <input matInput type="number" />
-    </mat-form-field>
-
-    <mat-form-field>
-      <mat-label>Status</mat-label>
-      <mat-select>
-        <mat-option value="Ativo">Ativo</mat-option>
-        <mat-option value="Inativo">Inativo</mat-option>
-      </mat-select>
-    </mat-form-field>
   </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancelar</button>
+    <button mat-flat-button color="primary">Atualizar Produto</button>
+  </mat-dialog-actions>
 </div>
