@@ -1,67 +1,96 @@
 /* ==========================================================================
-   Estilos para o Diálogo de Edição de Produto
+   ESTILOS ROBUSTOS PARA O DIÁLOGO (VERSÃO FINAL CORRIGIDA)
    ========================================================================== */
 
-/* 1. Estiliza o painel principal do diálogo.
-  Usamos a classe que você definiu no `panelClass` para sobrescrever 
-  os estilos padrão do Angular Material de forma segura, sem `::ng-deep`.
-*/
-.custom-dialog-container .mat-mdc-dialog-container .mdc-dialog__surface {
-  padding: 0 !important;
-  border-radius: 16px !important; /* Bordas mais suaves e modernas */
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important; /* Sombra profissional */
-  overflow: hidden; /* Garante que o conteúdo respeite as bordas arredondadas */
+/* Suas variáveis de tema continuam as mesmas */
+:root { /* ... */ }
+body { /* ... */ }
+
+/* --- A MUDANÇA PRINCIPAL ESTÁ AQUI --- */
+/* 1. Definimos o TAMANHO diretamente no painel. Esta é a forma mais segura. */
+.custom-dialog-container {
+  border-radius: 16px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+  width: 100vw !important;
+  max-width: 1500px !important; /* ajuste conforme necessário */
+  max-height: 90vh !important;
+  z-index: 2000 !important; 
 }
 
-/* 2. Container interno do nosso componente.
-  Organiza os elementos (cabeçalho, conteúdo, ações) verticalmente.
-*/
+.custom-dialog-container .mdc-dialog__surface {
+  width: 100% !important;
+  max-width: 1500px !important; /* força largura */
+  border-radius: 16px !important;
+}
+
+/* 2. Apenas removemos o padding padrão da "superfície" interna */
+.custom-dialog-container .mat-mdc-dialog-container .mdc-dialog__surface {
+  padding: 0 !important;
+}
+
+/* 3. Container interno (mantém a estrutura flex para o scroll) */
 .edit-product-container {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  height: 100%; /* Ocupa toda a altura do painel */
+  overflow: hidden; /* Garante que o conteúdo não vaze */
 }
 
-/* 3. Cabeçalho do Diálogo ('Editar Produto' e botão de fechar).
-*/
+/* 4. Cabeçalho (Fixo) */
 .edit-product-header {
+  flex-shrink: 0;
+  padding: 4px 28px;
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 24px 16px 24px; /* Espaçamento interno generoso */
-  /* A borda inferior foi removida para um design mais limpo */
 }
+.edit-product-header h2 { /* ...sem alterações */ }
 
-.edit-product-header h2 {
-  margin: 0;
-  font-size: 1.35rem;
-  font-weight: 500;
-  line-height: 1;
-}
-
-/* 4. Área principal do formulário.
-*/
+/* 5. Área do formulário com scroll interno (Elástica) */
 .edit-product-content {
-  padding: 8px 24px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 15px 28px;
   display: flex;
   flex-direction: column;
-  gap: 16px; /* Espaço vertical entre os campos e seções do formulário */
+  gap: 8px;
 }
 
-/* 5. Layout em grid para os campos lado a lado.
-*/
+/* 6. Grid dos campos */
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* Duas colunas de tamanho igual */
-  gap: 20px; /* Espaço entre os campos no grid */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
 }
 
-/* 6. Rodapé com os botões de ação ('Cancelar', 'Atualizar').
-*/
+/* 7. Rodapé com os botões (Fixo) */
 mat-dialog-actions {
-  padding: 16px 24px 24px 24px;
-  justify-content: flex-end; /* Alinha botões à direita */
+  flex-shrink: 0;
+  padding: 12px 28px;
+  background-color: var(--background-hover);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+}
+mat-dialog-actions button { /* ...sem alterações */ }
+mat-dialog-actions button.mat-primary { /* ...sem alterações */ }
+mat-dialog-actions button.mat-button { /* ...sem alterações */ }
+
+
+/* 8. MEDIA QUERY PARA TELAS PEQUENAS (Mantido) */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .edit-product-header,
+  .edit-product-content,
+  mat-dialog-actions {
+    padding: 20px;
+  }
 }
 
-mat-dialog-actions button {
-    margin-left: 8px;
-}
+/* Scrollbar (Mantido) */
+.edit-product-content::-webkit-scrollbar { /* ...sem alterações */ }

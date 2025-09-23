@@ -77,10 +77,7 @@ export class ProductsComponent implements OnInit {
   }
 
   editProduct(productToEdit: Product): void {
-    const dialogRef = this.dialog.open(EditProductDialogComponent, {
-      width: '800px',
-      maxWidth: '90vw',
-      height: '450px',
+    const dialogRef = this.dialog.open(EditProductDialogComponent, {     
       panelClass: 'custom-dialog-container',
       data: { product: { ...productToEdit } }
     });

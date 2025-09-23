@@ -15,7 +15,7 @@ import { CategoryLabels } from '../app/enums/category.labels';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-product-dialog',
+   selector: 'app-edit-product-dialog',
   standalone: true,
   imports: [
     CommonModule,
@@ -29,6 +29,7 @@ import { CommonModule } from '@angular/common';
     MatSelectModule,
     MatSlideToggleModule
   ],
+
   templateUrl: './edit-product-dialog.component.html',
   styleUrls: ['./edit-product-dialog.component.scss']
 })
