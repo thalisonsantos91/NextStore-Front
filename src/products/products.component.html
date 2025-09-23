@@ -7,7 +7,7 @@
     </button>
   </header>
 
-  <div class="table-wrapper">
+  <div class="table-wrapper" [class.scroll-active]="products.length > 10"> 
     <table class="products-table">
       <thead>
         <tr>

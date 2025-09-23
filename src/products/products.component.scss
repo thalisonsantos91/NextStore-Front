@@ -1,6 +1,7 @@
 /* Usando variáveis para manter a consistência do design */
 :host {
-  --primary-color: #3b82f6; /* Azul principal do seu topo */
+  --primary-color: #3b82f6;
+  /* Azul principal do seu topo */
   --primary-color-hover: #2563eb;
   --text-color-dark: #1f2937;
   --text-color-light: #6b7280;
@@ -19,7 +20,7 @@
   margin: 2rem auto;
   padding: 0 2rem;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin-top: 7rem;
+  margin-top: 7rem;
 }
 
 .page-header {
@@ -62,14 +63,24 @@
   border-radius: 0.75rem;
   border: 1px solid var(--border-color);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  overflow-x: auto; /* Garante a responsividade da tabela em telas pequenas */
+  overflow: hidden;
+}
+
+.table-wrapper.scroll-active {
+  // Define a altura máxima. Você pode ajustar esse valor.
+  // 65vh significa que ocupará no máximo 65% da altura da tela.
+  max-height: 65vh;
+
+  // Adiciona a barra de rolagem vertical APENAS quando o conteúdo ultrapassar o max-height.
+  overflow-y: auto;
 }
 
 .products-table {
   width: 100%;
   border-collapse: collapse;
 
-  th, td {
+  th,
+  td {
     padding: 1rem 1.25rem;
     text-align: left;
     border-bottom: 1px solid var(--border-color);
@@ -77,20 +88,27 @@
 
   thead {
     background-color: var(--table-header-bg);
+
     th {
       font-size: 0.875rem;
       font-weight: 600;
       color: var(--text-color-light);
       text-transform: uppercase;
+
+      position: sticky;
+      top: 0; 
+      z-index: 1;
     }
   }
 
   tbody {
     tr {
       transition: background-color 0.15s ease-in-out;
+
       &:last-child td {
         border-bottom: none;
       }
+
       &:hover {
         background-color: var(--background-color);
       }
@@ -108,7 +126,7 @@
   border-radius: 9999px;
   font-weight: 600;
   font-size: 0.8rem;
-  
+
   &.status--active {
     background-color: #d1fae5;
     color: #065f46;

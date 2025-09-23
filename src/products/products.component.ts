@@ -12,7 +12,10 @@ import { finalize } from 'rxjs/operators';
 import { CategoryOptions } from '../app/enums/category.options';
 import { CategoryLabels } from '../app/enums/category.labels';
 import { Category } from '../app/enums/category.enum';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { EditProductDialogComponent } from '../edit-product-dialog/edit-product-dialog.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 
 @Component({
   selector: 'app-products',
@@ -24,7 +27,8 @@ import { EditProductDialogComponent } from '../edit-product-dialog/edit-product-
     MatDialogModule,
     MatButtonModule,
     MatFormFieldModule,
-    MatInputModule
+    MatInputModule,
+    MatSlideToggleModule
   ],
   templateUrl: './products.component.html',
   styleUrls: ['./products.component.scss']
@@ -37,7 +41,8 @@ export class ProductsComponent implements OnInit {
 
   constructor(
     private productService: ProductApiService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private snackBar: MatSnackBar
   ) { }
 
   ngOnInit(): void {
@@ -71,11 +76,67 @@ export class ProductsComponent implements OnInit {
     return CategoryLabels[id] ?? 'Desconhecido';
   }
 
-   editProduct(product: Product): void {
-    this.dialog.open(EditProductDialogComponent, { 
-      width: '700px', 
-      height: '500px',
-      data: { product }
+  editProduct(productToEdit: Product): void {
+    const dialogRef = this.dialog.open(EditProductDialogComponent, {
+      width: '800px',
+      maxWidth: '90vw',
+      height: '450px',
+      panelClass: 'custom-dialog-container',
+      data: { product: { ...productToEdit } }
     });
-   }
+
+    dialogRef.afterClosed().subscribe(result => {
+
+      if (result) {
+        const updatedProduct: Product = result;
+
+        this.productService.updateProduct(updatedProduct).subscribe({
+          next: (savedProduct) => {
+            // SUCESSO!
+            console.log('Produto salvo com sucesso:', savedProduct);
+            this.showSuccessFeedback('Produto atualizado com sucesso!');
+
+            // Opcional: Atualize a lista local para refletir a mudança instantaneamente
+            this.updateProductInList(savedProduct.success ? savedProduct.data : updatedProduct);
+          },
+          error: (err) => {
+            // ERRO!
+            console.error('Erro ao salvar o produto:', err);
+            this.showErrorFeedback('Falha ao atualizar o produto. Tente novamente.');
+          }
+        });
+      }
+    });
+  }
+
+  private updateProductInList(updatedProduct: Product): void {
+    const index = this.products().findIndex(p => p.id === updatedProduct.id);
+    if (index !== -1) {
+      this.products()[index] = updatedProduct;
+    }
+  }
+
+  private showSuccessFeedback(message: string): void {
+    this.snackBar.open(message, 'Fechar', {
+      duration: 3000,
+      panelClass: ['snackbar-success'] // (defina essa classe no seu CSS global)
+    });
+  }
+
+  private showErrorFeedback(message: string): void {
+    this.snackBar.open(message, 'Fechar', {
+      duration: 5000,
+      panelClass: ['snackbar-error'] // (defina essa classe no seu CSS global)
+    });
+  }
+
+  // addProduct(): void {
+  //   const dialogRef = this.dialog.open(ProductDialogComponent, {
+  //     width: '800px',
+  //     maxWidth: '90vw',
+  //     height: '450px',
+  //     panelClass: 'custom-dialog-container',
+  //     data: { product: { id: 0, name: '', price: 0, category: Category.Informatica, inStock: true } }
+  //   });
+  // }
 }

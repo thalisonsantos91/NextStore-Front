@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Product } from '../app/models/product.model';
 import { ProductApiService } from '../app/services/product-api.service';
 import { finalize } from 'rxjs/operators';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -17,12 +18,15 @@ export class HomeComponent implements OnInit {
   loading = signal(false);
   error = signal('');
 
-  constructor(private productService: ProductApiService) { }
+  constructor(
+    private productService: ProductApiService,
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
     this.searchFeaturedProducts();
   }
-  
+
   searchFeaturedProducts(): void {
     this.loading.set(true);
     this.error.set('');
@@ -33,7 +37,7 @@ export class HomeComponent implements OnInit {
       .subscribe({
         next: (response) => {
           if (response.success && Array.isArray(response.data)) {
-            this.products.set(response.data); 
+            this.products.set(response.data);
           } else {
             this.error.set('Formato de dados inválido da API.');
           }
@@ -42,6 +46,12 @@ export class HomeComponent implements OnInit {
           this.error.set('Erro ao carregar produtos');
         }
       });
+  }
+
+  navigateToProducts(): void {
+    this.router.navigate(['/products']).then(() => {
+      window.scrollTo(0, 0); // Rola a janela para a posição x:0, y:0
+    });
   }
 }
 

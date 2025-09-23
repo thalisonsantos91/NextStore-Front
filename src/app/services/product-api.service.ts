@@ -60,7 +60,7 @@ export class ProductApiService {
     );
   }
 
-  UpdateProduct(product: Product): Observable<ApiResponse<Product>> {
+  updateProduct(product: Product): Observable<ApiResponse<Product>> {
     return this.http.put<ApiResponse<Product>>(
       `${this.apiUrl}/UpdateProduct/${product.id}`,
       product
