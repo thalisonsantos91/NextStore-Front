@@ -1,43 +1,28 @@
-/* ==========================================================================
-   ESTILOS ROBUSTOS PARA O DIÁLOGO (VERSÃO FINAL CORRIGIDA)
-   ========================================================================== */
-
-/* Suas variáveis de tema continuam as mesmas */
-:root { /* ... */ }
-body { /* ... */ }
-
-/* --- A MUDANÇA PRINCIPAL ESTÁ AQUI --- */
-/* 1. Definimos o TAMANHO diretamente no painel. Esta é a forma mais segura. */
 .custom-dialog-container {
   border-radius: 16px !important;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
-  width: 100vw !important;
-  max-width: 1500px !important; /* ajuste conforme necessário */
+  max-width: 1500px !important;
   max-height: 90vh !important;
   z-index: 2000 !important; 
 }
 
 .custom-dialog-container .mdc-dialog__surface {
-  width: 100% !important;
-  max-width: 1500px !important; /* força largura */
+  max-width: 1500px !important;
   border-radius: 16px !important;
 }
 
-/* 2. Apenas removemos o padding padrão da "superfície" interna */
 .custom-dialog-container .mat-mdc-dialog-container .mdc-dialog__surface {
   padding: 0 !important;
 }
 
-/* 3. Container interno (mantém a estrutura flex para o scroll) */
 .edit-product-container {
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 100%; /* Ocupa toda a altura do painel */
-  overflow: hidden; /* Garante que o conteúdo não vaze */
+  height: 100%;
+  overflow: hidden;
 }
 
-/* 4. Cabeçalho (Fixo) */
 .edit-product-header {
   flex-shrink: 0;
   padding: 4px 28px;
@@ -46,9 +31,7 @@ body { /* ... */ }
   justify-content: space-between;
   align-items: center;
 }
-.edit-product-header h2 { /* ...sem alterações */ }
 
-/* 5. Área do formulário com scroll interno (Elástica) */
 .edit-product-content {
   flex: 1 1 auto;
   overflow-y: auto;
@@ -58,14 +41,12 @@ body { /* ... */ }
   gap: 8px;
 }
 
-/* 6. Grid dos campos */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 
-/* 7. Rodapé com os botões (Fixo) */
 mat-dialog-actions {
   flex-shrink: 0;
   padding: 12px 28px;
@@ -74,12 +55,7 @@ mat-dialog-actions {
   display: flex;
   justify-content: flex-end;
 }
-mat-dialog-actions button { /* ...sem alterações */ }
-mat-dialog-actions button.mat-primary { /* ...sem alterações */ }
-mat-dialog-actions button.mat-button { /* ...sem alterações */ }
 
-
-/* 8. MEDIA QUERY PARA TELAS PEQUENAS (Mantido) */
 @media (max-width: 768px) {
   .form-grid {
     grid-template-columns: 1fr;
@@ -92,5 +68,4 @@ mat-dialog-actions button.mat-button { /* ...sem alterações */ }
   }
 }
 
-/* Scrollbar (Mantido) */
-.edit-product-content::-webkit-scrollbar { /* ...sem alterações */ }
+
