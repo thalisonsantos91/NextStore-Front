@@ -19,6 +19,7 @@
         <span matTextPrefix>R$&nbsp;</span>
         <input matInput [(ngModel)]="data.product.price" type="number" placeholder="0.00" step="0.01" min="0">
       </mat-form-field>
+
     </div>
 
     <div class="form-grid">
@@ -56,7 +57,7 @@
       </mat-form-field>
     </div>
 
-    <mat-slide-toggle class="featured-product-toggle" color="primary">
+    <mat-slide-toggle color="primary" [(ngModel)]="data.product.isFeatured">
       Produto em destaque
     </mat-slide-toggle>
 

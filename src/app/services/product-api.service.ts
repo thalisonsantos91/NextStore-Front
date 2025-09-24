@@ -66,4 +66,11 @@ export class ProductApiService {
       product
     );
   } 
+
+  createProduct(product: Product): Observable<ApiResponse<Product>> {
+    return this.http.post<ApiResponse<Product>>(
+      `${this.apiUrl}/CreateProduct`,
+      product
+    );
+  }
 }

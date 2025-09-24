@@ -7,11 +7,11 @@
   </div>
 
   <mat-dialog-content class="edit-product-content">
-
+    <!-- Primeira linha: Nome e Preço -->
     <div class="form-grid">
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Nome do Produto</mat-label>
-        <input matInput placeholder="Nome do Produto">
+        <input matInput [(ngModel)]="data.product.name" placeholder="Nome do Produto">
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width">
@@ -21,6 +21,7 @@
       </mat-form-field>
     </div>
 
+    <!-- Segunda linha: Categoria e Estoque -->
     <div class="form-grid">
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Categoria</mat-label>
@@ -33,37 +34,34 @@
 
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Estoque</mat-label>
-        <input matInput  type="number" placeholder="0">
+        <input matInput [(ngModel)]="data.product.stock" type="number" placeholder="0" min="0">
       </mat-form-field>
     </div>
 
+    <!-- Terceira linha: Imagem e Status -->
     <div class="form-grid">
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>URL da Imagem</mat-label>
-        <input matInput placeholder="Ex: /assets/product-image.png">
+        <input matInput [(ngModel)]="data.product.image" placeholder="Ex: /assets/product-image.png">
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Status</mat-label>
-        <mat-select>
-          <mat-option [value]="true">
-            Ativo
-          </mat-option>
-          <mat-option [value]="false">
-           Inativo
-          </mat-option>
+        <mat-select [(ngModel)]="data.product.status">
+          <mat-option [value]="true">Ativo</mat-option>
+          <mat-option [value]="false">Inativo</mat-option>
         </mat-select>
       </mat-form-field>
     </div>
 
-    <mat-slide-toggle class="featured-product-toggle" color="primary">
+    <!-- Toggle destaque -->
+    <mat-slide-toggle color="primary" [(ngModel)]="data.product.isFeatured">
       Produto em destaque
     </mat-slide-toggle>
-
   </mat-dialog-content>
 
   <mat-dialog-actions align="end">
     <button mat-button mat-dialog-close>Cancelar</button>
-    <button mat-flat-button color="primary" (click)="saveproduct()">Cadastrar Produto</button>
+    <button mat-flat-button color="primary" (click)="saveProduct()">Cadastrar Produto</button>
   </mat-dialog-actions>
 </div>

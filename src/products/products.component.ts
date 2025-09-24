@@ -78,7 +78,7 @@ export class ProductsComponent implements OnInit {
   }
 
   editProduct(productToEdit: Product): void {
-    const dialogRef = this.dialog.open(EditProductDialogComponent, {     
+    const dialogRef = this.dialog.open(EditProductDialogComponent, {
       panelClass: 'custom-dialog-container',
       data: { product: { ...productToEdit } }
     });
@@ -131,7 +131,41 @@ export class ProductsComponent implements OnInit {
   addProduct(): void {
     const dialogRef = this.dialog.open(RegisterProductDialogComponent, {
       panelClass: 'custom-dialog-container',
-      data: { product: { id: 0, name: '', price: 0, category: Category.Informatica, inStock: true } }
+      data: {
+        product: {
+          id: 0,
+          name: '',
+          price: 0,
+          category: Category.Informatica,
+          stock: 0,
+          image: '',
+          status: true,
+          isFeatured: false
+        }
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+
+      if (result) {
+        const registredProduct: Product = result;
+        console.log('Produto a ser cadastrado:', registredProduct);
+        this.productService.createProduct(registredProduct).subscribe({
+          next: (savedProduct) => {
+            // SUCESSO!
+            console.log('Produto salvo com sucesso:', savedProduct);
+            this.showSuccessFeedback('Produto cadastrado com sucesso!');
+
+            // Opcional: Atualize a lista local para refletir a mudança instantaneamente
+            this.fetchProducts();
+          },
+          error: (err) => {
+            // ERRO!
+            console.error('Erro ao salvar o produto:', err);
+            this.showErrorFeedback('Falha ao atualizar o produto. Tente novamente.');
+          }
+        });
+      }
     });
   }
 }

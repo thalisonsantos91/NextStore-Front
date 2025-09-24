@@ -54,7 +54,7 @@ export class RegisterProductDialogComponent {
     return CategoryLabels[id] ?? 'Desconhecido';
   }
  
-  saveproduct() {
+  saveProduct() {
     this.dialogRef.close(this.data.product);
   }
 }
