@@ -1,12 +1,12 @@
 <div class="products-container">
   <header class="page-header">
     <h1>Gerenciamento de Produtos</h1>
-    <button class="btn btn-primary" (click)="addProduct()">  
+    <button class="btn btn-primary" (click)="addProduct()">
       <span>Adicionar Novo Produto</span>
     </button>
   </header>
 
-  <div class="table-wrapper" [class.scroll-active]="products.length > 10"> 
+  <div class="table-wrapper" [class.scroll-active]="products.length > 10">
     <table class="products-table">
       <thead>
         <tr>
@@ -34,8 +34,7 @@
             <button class="action-button btn-edit" title="Editar produto" (click)="editProduct(product)">
               <i class="fa-solid fa-pen-to-square"></i>
             </button>
-            <!-- <button class="action-button btn-delete" title="Excluir produto" (click)="deleteProduct(product.id)"> -->
-            <button class="action-button btn-delete" title="Excluir produto">
+            <button class="action-button btn-delete" title="Excluir produto" (click)="deleteProduct(product.id, product.name)"> 
               <i class="fa-solid fa-trash-can"></i>
             </button>
           </td>

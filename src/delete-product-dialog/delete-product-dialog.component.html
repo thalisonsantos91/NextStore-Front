@@ -1,0 +1,16 @@
+<div class="delete-product-container">
+    <div class="delete-product-header">
+        <h2 mat-dialog-title>Deletar Produto</h2>
+        <button mat-icon-button mat-dialog-close>
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <mat-dialog-content class="delete-product-content">
+        <p>Tem certeza que deseja excluir o produto "{{ data.product.name }}"?</p>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button mat-button mat-dialog-close>Cancelar</button>
+        <!-- <button mat-raised-button color="warn" (click)="close(true)">Deletar</button> -->
+        <button mat-raised-button color="warn">Deletar</button>
+    </mat-dialog-actions>
+</div>

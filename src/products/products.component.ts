@@ -15,6 +15,7 @@ import { Category } from '../app/enums/category.enum';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { EditProductDialogComponent } from '../edit-product-dialog/edit-product-dialog.component';
 import { RegisterProductDialogComponent } from '../register-product-dialog/register-product-dialog.component';
+import { DeleteProductDialogComponent } from '../delete-product-dialog/delete-product-dialog.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 
@@ -149,7 +150,6 @@ export class ProductsComponent implements OnInit {
 
       if (result) {
         const registredProduct: Product = result;
-        console.log('Produto a ser cadastrado:', registredProduct);
         this.productService.createProduct(registredProduct).subscribe({
           next: (savedProduct) => {
             // SUCESSO!
@@ -163,6 +163,39 @@ export class ProductsComponent implements OnInit {
             // ERRO!
             console.error('Erro ao salvar o produto:', err);
             this.showErrorFeedback('Falha ao atualizar o produto. Tente novamente.');
+          }
+        });
+      }
+    });
+  }
+
+  deleteProduct(productId: string, productName: string): void {
+    const dialogRef = this.dialog.open(DeleteProductDialogComponent, {
+      panelClass: 'custom-dialog-container',
+      data: {
+        product: {
+          id: productId,
+          name: productName
+        }
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+
+      if (result) {
+        const updatedProduct: Product = result;
+        this.productService.deleteProduct(productId).subscribe({
+          next: () => {
+            // SUCESSO!
+            console.log('Produto excluído com sucesso');
+            this.showSuccessFeedback('Produto excluído com sucesso!');
+            // Atualize a lista local para refletir a mudança instantaneamente
+            this.products.set(this.products().filter(p => p.id !== productId));
+          },
+          error: (err) => {
+            // ERRO!    
+            console.error('Erro ao excluir o produto:', err);
+            this.showErrorFeedback('Falha ao excluir o produto. Tente novamente.');
           }
         });
       }

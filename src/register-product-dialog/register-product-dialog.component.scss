@@ -15,7 +15,7 @@
   padding: 0 !important;
 }
 
-.edit-product-container {
+.register-product-container {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -23,7 +23,7 @@
   overflow: hidden;
 }
 
-.edit-product-header {
+.register-product-header {
   flex-shrink: 0;
   padding: 4px 28px;
   border-bottom: 1px solid var(--border-color);
@@ -32,7 +32,7 @@
   align-items: center;
 }
 
-.edit-product-content {
+.register-product-content {
   flex: 1 1 auto;
   overflow-y: auto;
   padding: 15px 28px;
@@ -61,8 +61,8 @@ mat-dialog-actions {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  .edit-product-header,
-  .edit-product-content,
+  .register-product-header,
+  .register-product-content,
   mat-dialog-actions {
     padding: 20px;
   }

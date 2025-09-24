@@ -16,6 +16,7 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-register-product-dialog',
+  standalone: true,
    imports: [
     CommonModule,
     FormsModule,
@@ -31,7 +32,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './register-product-dialog.component.html',
   styleUrl: './register-product-dialog.component.scss'
 })
-export class RegisterProductDialogComponent {
+export class RegisterProductDialogComponent  implements OnInit {
 
   categoryValues: Category[] = [];
   public categoryLabels = CategoryLabels;

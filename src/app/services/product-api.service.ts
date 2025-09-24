@@ -73,4 +73,10 @@ export class ProductApiService {
       product
     );
   }
+
+  deleteProduct(id: string): Observable<ApiResponse<null>> {
+    return this.http.delete<ApiResponse<null>>(
+      `${this.apiUrl}/DeleteProduct/${id}`
+    );
+  }
 }
