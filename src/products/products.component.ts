@@ -81,6 +81,10 @@ export class ProductsComponent implements OnInit {
   editProduct(productToEdit: Product): void {
     const dialogRef = this.dialog.open(EditProductDialogComponent, {
       panelClass: 'custom-dialog-container',
+      width: '850px',
+      maxWidth: '95vw',
+      height: '455px',
+      maxHeight: '90vh',
       data: { product: { ...productToEdit } }
     });
 
@@ -132,6 +136,10 @@ export class ProductsComponent implements OnInit {
   addProduct(): void {
     const dialogRef = this.dialog.open(RegisterProductDialogComponent, {
       panelClass: 'custom-dialog-container',
+      width: '850px',
+      maxWidth: '95vw',
+      height: '455px',
+      maxHeight: '90vh',
       data: {
         product: {
           id: 0,

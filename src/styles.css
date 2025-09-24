@@ -25,6 +25,11 @@ h3 {
     font-size: 20px
 }
 
+.cdk-overlay-container,
+.cdk-overlay-pane {
+  z-index: 3000 !important;
+}
+
 .iconfast{
     background-color: #396aa5;
 }
