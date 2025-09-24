@@ -14,6 +14,7 @@ import { CategoryLabels } from '../app/enums/category.labels';
 import { Category } from '../app/enums/category.enum';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { EditProductDialogComponent } from '../edit-product-dialog/edit-product-dialog.component';
+import { RegisterProductDialogComponent } from '../register-product-dialog/register-product-dialog.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 
@@ -127,13 +128,10 @@ export class ProductsComponent implements OnInit {
     });
   }
 
-  // addProduct(): void {
-  //   const dialogRef = this.dialog.open(ProductDialogComponent, {
-  //     width: '800px',
-  //     maxWidth: '90vw',
-  //     height: '450px',
-  //     panelClass: 'custom-dialog-container',
-  //     data: { product: { id: 0, name: '', price: 0, category: Category.Informatica, inStock: true } }
-  //   });
-  // }
+  addProduct(): void {
+    const dialogRef = this.dialog.open(RegisterProductDialogComponent, {
+      panelClass: 'custom-dialog-container',
+      data: { product: { id: 0, name: '', price: 0, category: Category.Informatica, inStock: true } }
+    });
+  }
 }

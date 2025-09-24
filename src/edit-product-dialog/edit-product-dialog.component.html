@@ -7,16 +7,16 @@
   </div>
 
   <mat-dialog-content class="edit-product-content">
-    
+
     <div class="form-grid">
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Nome do Produto</mat-label>
-        <input matInput placeholder="Ex: Fone de Ouvido Wireless">
+        <input matInput [(ngModel)]="data.product.name" placeholder="Nome do Produto">
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Preço (R$)</mat-label>
-        <input matInput type="number" placeholder="0.00">
+        <input matInput [(ngModel)]="data.product.price" placeholder="0.00">
         <span matTextPrefix>&nbsp;</span>
       </mat-form-field>
     </div>
@@ -33,14 +33,28 @@
 
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Estoque</mat-label>
-        <input matInput type="number" placeholder="0">
+        <input matInput [(ngModel)]="data.product.stock" type="number" placeholder="0">
       </mat-form-field>
     </div>
 
-    <mat-form-field appearance="outline" class="full-width">
-      <mat-label>URL da Imagem</mat-label>
-      <input matInput placeholder="Ex: /assets/product-image.png">
-    </mat-form-field>
+    <div class="form-grid">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>URL da Imagem</mat-label>
+        <input matInput [(ngModel)]="data.product.image" placeholder="Ex: /assets/product-image.png">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Status</mat-label>
+        <mat-select [(ngModel)]="data.product.status">
+          <mat-option [value]="true">
+            Ativo
+          </mat-option>
+          <mat-option [value]="false">
+           Inativo
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
 
     <mat-slide-toggle class="featured-product-toggle" color="primary">
       Produto em destaque
@@ -50,6 +64,6 @@
 
   <mat-dialog-actions align="end">
     <button mat-button mat-dialog-close>Cancelar</button>
-    <button mat-flat-button color="primary">Atualizar Produto</button>
+    <button mat-flat-button color="primary" (click)="saveproduct()">Atualizar Produto</button>
   </mat-dialog-actions>
 </div>
