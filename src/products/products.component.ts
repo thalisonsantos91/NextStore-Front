@@ -122,14 +122,18 @@ export class ProductsComponent implements OnInit {
   private showSuccessFeedback(message: string): void {
     this.snackBar.open(message, 'Fechar', {
       duration: 3000,
-      panelClass: ['snackbar-success'] // (defina essa classe no seu CSS global)
+      panelClass: ['snackbar-success'],
+      horizontalPosition: 'right', 
+      verticalPosition: 'top'
     });
   }
 
   private showErrorFeedback(message: string): void {
     this.snackBar.open(message, 'Fechar', {
       duration: 5000,
-      panelClass: ['snackbar-error'] // (defina essa classe no seu CSS global)
+      panelClass: ['snackbar-error'],
+      horizontalPosition: 'right',   
+      verticalPosition: 'top'
     });
   }
 
