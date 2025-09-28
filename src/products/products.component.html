@@ -10,7 +10,7 @@
     <table class="products-table">
       <thead>
         <tr>
-          <th>Nome do Produto</th>
+          <th>Produto</th>
           <th>Categoria</th>
           <th>Preço</th>
           <th>Estoque</th>
@@ -20,10 +20,12 @@
       </thead>
       <tbody *ngIf="products().length> 0; else noProducts">
         <tr *ngFor="let product of products()">
-          <td>{{ product.name }}</td>
+          <td> <img [src]="product.image" [alt]="product.name" class="product-image">
+            <span>{{ product.name }}</span>
+          </td>
           <td>{{ getCategoryLabel(product.category)}}</td>
           <td>{{ product.price | currency:'BRL' }}</td>
-          <td>{{ product.stock }}</td>
+          <td style="text-align: center;">{{ product.stock }}</td>
           <td>
             <span class="status-badge" [ngClass]="product.status ? 'status--active' : 'status--inactive'">
               {{ product.status ? 'Ativo' : 'Inativo' }}
@@ -34,7 +36,8 @@
             <button class="action-button btn-edit" title="Editar produto" (click)="editProduct(product)">
               <i class="fa-solid fa-pen-to-square"></i>
             </button>
-            <button class="action-button btn-delete" title="Excluir produto" (click)="deleteProduct(product.id, product.name)"> 
+            <button class="action-button btn-delete" title="Excluir produto"
+              (click)="deleteProduct(product.id, product.name)">
               <i class="fa-solid fa-trash-can"></i>
             </button>
           </td>
@@ -45,7 +48,6 @@
     <ng-template #noProducts>
       <div class="empty-state">
         <p>Nenhum produto encontrado.</p>
-        <span>Clique em "Adicionar Novo Produto" para começar.</span>
       </div>
     </ng-template>
   </div>

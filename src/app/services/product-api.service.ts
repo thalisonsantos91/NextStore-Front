@@ -12,15 +12,7 @@ export class ProductApiService {
 
   constructor(private http: HttpClient) { }
 
-  /**
-  * Busca um produto pelo ID.
-  * @param id O ID do produto.
-  * @returns Um Observable com um único produto.
-  */
-  //  public getProduct(id: string): Observable<Product> {
-  //   const url = `${this.apiUrl}/GetProduct/${id}`;
-  //   return this.http.get<Product>(url);
-  // }
+  //Falta criar o metódo de GetProductById
 
 
   /**
@@ -53,7 +45,7 @@ export class ProductApiService {
     if (price) {
       params = params.set('Price', price);
     }
-    
+
     return this.http.get<ApiResponse<Product[]>>(
       `${this.apiUrl}/GetProducts`,
       { params }
@@ -65,7 +57,7 @@ export class ProductApiService {
       `${this.apiUrl}/UpdateProduct/${product.id}`,
       product
     );
-  } 
+  }
 
   createProduct(product: Product): Observable<ApiResponse<Product>> {
     return this.http.post<ApiResponse<Product>>(

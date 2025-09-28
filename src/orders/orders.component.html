@@ -1,16 +1,45 @@
-<form>
-  <div class="form-group">
-    <label for="exampleInputEmail1">Endereço de email</label>
-    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Seu email">
-    <small id="emailHelp" class="form-text text-muted">Nunca vamos compartilhar seu email, com ninguém.</small>
+<div class="orders-container">
+  <header class="page-header">
+    <h1>Gerenciamento de Pedidos</h1>
+  </header>
+
+  <div class="table-wrapper">
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Pedido</th>
+          <th>Cliente</th>
+          <th>Itens</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Data</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <ng-container *ngIf="orders().length > 0">
+          <tr *ngFor="let order of orders()">
+            <td>#{{ order.id }}</td>
+            <td>{{ order.customerName }}</td>
+            <td>{{ order.items }}</td>
+            <td>{{ order.totalValue | currency:'BRL' }}</td>
+            <td>{{ order.orderStatus }}</td>
+            <td>{{ order.orderDate | date:'dd/MM/yyyy' }}</td>
+            <td>
+              <button mat-icon-button aria-label="Ver detalhes do pedido">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </ng-container>
+
+        <tr *ngIf="orders().length === 0">
+          <td class="empty-state" style="text-align: center;" colspan="7">
+           <p>Nenhum pedido encontrado.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
-  <div class="form-group">
-    <label for="exampleInputPassword1">Senha</label>
-    <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Senha">
-  </div>
-  <div class="form-group form-check">
-    <input type="checkbox" class="form-check-input" id="exampleCheck1">
-    <label class="form-check-label" for="exampleCheck1">Clique em mim</label>
-  </div>
-  <button type="submit" class="btn btn-primary">Enviar</button>
-</form>
+</div>
