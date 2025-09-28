@@ -1,6 +1,6 @@
 <div class="delete-product-container">
     <div class="delete-product-header">
-        <h2 mat-dialog-title>Deletar Produto</h2>
+        <h2 mat-dialog-title class="deleteProduct">Confirmar exclusão</h2>
         <button mat-icon-button mat-dialog-close>
             <mat-icon>close</mat-icon>
         </button>
@@ -10,7 +10,6 @@
     </mat-dialog-content>
     <mat-dialog-actions align="end">
         <button mat-button mat-dialog-close>Cancelar</button>
-        <!-- <button mat-raised-button color="warn" (click)="close(true)">Deletar</button> -->
-        <button mat-raised-button color="warn">Deletar</button>
+        <button mat-flat-button color="warn" (click)="deleteProduct(data.product.id)">Deletar</button>
     </mat-dialog-actions>
 </div>

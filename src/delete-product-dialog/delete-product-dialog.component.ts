@@ -30,9 +30,13 @@ import { FormsModule } from '@angular/forms';
 })
 export class DeleteProductDialogComponent {
 
- constructor(
+  constructor(
     @Inject(MAT_DIALOG_DATA) public data: { product: Product },
     private dialogRef: MatDialogRef<DeleteProductDialogComponent>
   ) { }
 
+  deleteProduct(productId: string) {
+    console.log('Deleting product with ID:', productId);
+    this.dialogRef.close(productId);
+  }
 }

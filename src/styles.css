@@ -36,6 +36,11 @@ h3 {
   z-index: 3000 !important;
 }
 
+.cdk-overlay-backdrop {
+  background: rgba(0, 0, 0, 0.6); /* Fundo preto com 60% de opacidade */
+  backdrop-filter: blur(2px);     /* Efeito de desfoque (opcional, mas elegante) */
+}
+
 .iconfast{
     background-color: #396aa5;
 }

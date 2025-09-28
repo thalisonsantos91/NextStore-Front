@@ -119,24 +119,6 @@ export class ProductsComponent implements OnInit {
     }
   }
 
-  private showSuccessFeedback(message: string): void {
-    this.snackBar.open(message, 'Fechar', {
-      duration: 3000,
-      panelClass: ['snackbar-success'],
-      horizontalPosition: 'right', 
-      verticalPosition: 'top'
-    });
-  }
-
-  private showErrorFeedback(message: string): void {
-    this.snackBar.open(message, 'Fechar', {
-      duration: 5000,
-      panelClass: ['snackbar-error'],
-      horizontalPosition: 'right',   
-      verticalPosition: 'top'
-    });
-  }
-
   addProduct(): void {
     const dialogRef = this.dialog.open(RegisterProductDialogComponent, {
       panelClass: 'custom-dialog-container',
@@ -184,10 +166,14 @@ export class ProductsComponent implements OnInit {
   deleteProduct(productId: string, productName: string): void {
     const dialogRef = this.dialog.open(DeleteProductDialogComponent, {
       panelClass: 'custom-dialog-container',
+      width: '580px',
+      maxWidth: '95vw',
+      height: '200px',
+      maxHeight: '90vh',
       data: {
         product: {
           id: productId,
-          name: productName
+          name: productName,
         }
       }
     });
@@ -211,6 +197,24 @@ export class ProductsComponent implements OnInit {
           }
         });
       }
+    });
+  }
+
+  private showSuccessFeedback(message: string): void {
+    this.snackBar.open(message, 'Fechar', {
+      duration: 3000,
+      panelClass: ['snackbar-success'],
+      horizontalPosition: 'right',
+      verticalPosition: 'top'
+    });
+  }
+
+  private showErrorFeedback(message: string): void {
+    this.snackBar.open(message, 'Fechar', {
+      duration: 5000,
+      panelClass: ['snackbar-error'],
+      horizontalPosition: 'right',
+      verticalPosition: 'top'
     });
   }
 }
