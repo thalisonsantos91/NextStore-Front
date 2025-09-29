@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RouterModule } from '@angular/router';
+import { ProductApiService } from '../app/services/product-api.service';
 
 @Component({
   selector: 'app-topo',
@@ -10,4 +11,8 @@ import { RouterModule } from '@angular/router';
 })
 export class TopoComponent {
 
+buscarProdutos() {
+
+  
+}
 }
