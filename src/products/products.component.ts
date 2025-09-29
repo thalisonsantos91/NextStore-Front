@@ -17,6 +17,8 @@ import { EditProductDialogComponent } from '../edit-product-dialog/edit-product-
 import { RegisterProductDialogComponent } from '../register-product-dialog/register-product-dialog.component';
 import { DeleteProductDialogComponent } from '../delete-product-dialog/delete-product-dialog.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
+import { Console } from 'console';
 
 
 @Component({
@@ -44,18 +46,26 @@ export class ProductsComponent implements OnInit {
   constructor(
     private productService: ProductApiService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
-    this.fetchProducts();
+    const state = history.state as { search?: string };
+    console.log("State recebido:", state);
+
+    if (state?.search) {
+      this.fetchProducts(state.search);
+    } else {
+      this.fetchProducts();
+    }
   }
 
-  fetchProducts(): void {
+  fetchProducts(name?: string): void {
     this.loading.set(true);
     this.error.set('');
     this.productService
-      .getProducts()
+      .getProducts(name)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (response) => {

@@ -25,16 +25,27 @@
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="text" class="search-input" placeholder="Buscar produtos..." (click)="buscarProdutos()">
+
+        <!-- Input com evento -->
+        <input type="text" class="search-input" placeholder="Buscar produtos..." [(ngModel)]="nome"
+          (keyup)="fetchProductsForName(nome)" />
+
+        <!-- Dropdown de resultados -->
+        <ul class="search-dropdown" *ngIf="showDropdown()">
+          <li *ngFor="let p of products()" (click)="selectProduct(p.name)">
+            {{ p.name }}
+          </li>
+        </ul>
       </div>
+
 
       <!-- Ações da Direita -->
       <div class="header-actions">
         <a href="#" class="action-icon">
           <i class="fa-regular fa-user"></i>
         </a>
-        <a href="#" class="action-icon" >
-          <span class="cart-badge">3</span> 
+        <a href="#" class="action-icon">
+          <span class="cart-badge">3</span>
           <i class="fa fa-shopping-cart" style="font-size: 17px;"></i>
         </a>
       </div>
