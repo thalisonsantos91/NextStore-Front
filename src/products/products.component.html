@@ -20,8 +20,8 @@
       </thead>
 
       <tbody>
-        <ng-container *ngIf="allProducts().length > 0">
-          <tr *ngFor="let product of allProducts()">
+        <ng-container *ngIf="products().length > 0">
+          <tr *ngFor="let product of products()">
             <td>
               <img [src]="product.image" [alt]="product.name" class="product-image">
               <span>{{ product.name }}</span>

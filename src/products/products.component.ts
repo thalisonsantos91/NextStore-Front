@@ -39,7 +39,7 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
   styleUrls: ['./products.component.scss']
 })
 export class ProductsComponent implements OnInit {
-  products = signal<Product[]>([]);
+  allProducts  = signal<Product[]>([]);
   loading = signal(false);
   error = signal('');
   categoryOptions = CategoryOptions;
@@ -49,8 +49,8 @@ export class ProductsComponent implements OnInit {
   pageSize = signal(10);
   pageIndex = signal(0);
 
-  allProducts = computed(() => {
-    const all = this.products();
+  products  = computed(() => {
+    const all = this.allProducts();
     const size = this.pageSize();
     const index = this.pageIndex();
     const startIndex = index * size;
@@ -91,8 +91,7 @@ export class ProductsComponent implements OnInit {
         next: (response) => {
           if (response.success && Array.isArray(response.data)) {
             console.log(response.data);
-            this.products.set(response.data);
-            console.log(this.products().length);
+            this.allProducts .set(response.data);            
           } else {
             this.error.set('Formato de dados inválido da API.');
           }
@@ -219,7 +218,7 @@ export class ProductsComponent implements OnInit {
             console.log('Produto excluído com sucesso');
             this.showSuccessFeedback('Produto excluído com sucesso!');
             // Atualize a lista local para refletir a mudança instantaneamente
-            this.products.set(this.products().filter(p => p.id !== productId));
+            this.allProducts .set(this.allProducts().filter(p => p.id !== productId));
           },
           error: (err) => {
             // ERRO!    
