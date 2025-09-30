@@ -17,7 +17,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-register-product-dialog',
   standalone: true,
-   imports: [
+  imports: [
     CommonModule,
     FormsModule,
     MatButtonModule,
@@ -32,7 +32,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './register-product-dialog.component.html',
   styleUrl: './register-product-dialog.component.scss'
 })
-export class RegisterProductDialogComponent  implements OnInit {
+export class RegisterProductDialogComponent implements OnInit {
 
   categoryValues: Category[] = [];
   public categoryLabels = CategoryLabels;
@@ -43,19 +43,24 @@ export class RegisterProductDialogComponent  implements OnInit {
   ) { }
 
   ngOnInit(): void {
-     this.categoryValues = Object.keys(Category)
+    this.categoryValues = Object.keys(Category)
       .filter(key => !isNaN(Number(key)))
       .map(key => Number(key) as Category);
 
-      console.log(this.categoryValues);
+    console.log(this.categoryValues);
   }
 
-   categoryLabel(cat: Category | number | string): string {
+  categoryLabel(cat: Category | number | string): string {
     const id = Number(cat) as Category;
     return CategoryLabels[id] ?? 'Desconhecido';
   }
- 
-  saveProduct() {
+
+  isSaveDisabled(): boolean {
+    const categorySelected = this.data.product.category;
+      return categorySelected === 0 || categorySelected === null || categorySelected === undefined;
+  }
+
+  saveProduct(): void {
     this.dialogRef.close(this.data.product);
   }
 }

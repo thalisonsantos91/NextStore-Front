@@ -55,6 +55,11 @@ export class EditProductDialogComponent implements OnInit{
     const id = Number(cat) as Category;
     return CategoryLabels[id] ?? 'Desconhecido';
   }
+
+   isSaveDisabled(): boolean {
+    const categorySelected = this.data.product.category;
+      return categorySelected === 0 || categorySelected === null || categorySelected === undefined;
+  }
  
   saveproduct() {
     this.dialogRef.close(this.data.product);

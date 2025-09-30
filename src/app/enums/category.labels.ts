@@ -1,6 +1,7 @@
 import { Category } from './category.enum';
 
 export const CategoryLabels: { [key in Category]: string } = {
+  [Category.Selecione]: '(Selecione)',
   [Category.Livros]: 'Livros',
   [Category.Eletronicos]: 'Eletrônicos',
   [Category.Informatica]: 'Informática',

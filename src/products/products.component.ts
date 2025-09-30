@@ -141,7 +141,7 @@ export class ProductsComponent implements OnInit {
           id: 0,
           name: '',
           price: 0,
-          category: Category.Informatica,
+          category: Category.Selecione,
           stock: 0,
           image: '',
           status: true,
@@ -154,6 +154,7 @@ export class ProductsComponent implements OnInit {
 
       if (result) {
         const registredProduct: Product = result;
+        
         this.productService.createProduct(registredProduct).subscribe({
           next: (savedProduct) => {
             // SUCESSO!

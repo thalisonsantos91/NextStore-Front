@@ -62,6 +62,9 @@
 
   <mat-dialog-actions align="end">
     <button mat-button mat-dialog-close>Cancelar</button>
-    <button mat-flat-button color="primary" (click)="saveProduct()">Cadastrar Produto</button>
+  <button mat-flat-button color="primary" (click)="saveProduct()"
+    [disabled]="isSaveDisabled()">
+    Cadastrar Produto
+  </button>
   </mat-dialog-actions>
 </div>

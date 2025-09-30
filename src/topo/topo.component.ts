@@ -51,8 +51,8 @@ export class TopoComponent implements OnInit {
   }
 
   selectProduct(productName: string) {
-    this.nome = productName; // exemplo: preencher o input com o nome
-    this.showDropdown.set(false); // fecha o dropdown
+    this.nome = productName; 
+    this.showDropdown.set(false);
 
     this.router.navigate(['/products'], {
       state: { search: this.nome }

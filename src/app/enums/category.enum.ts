@@ -1,4 +1,5 @@
 export enum Category {
+  Selecione = 0,
   Livros = 1,
   Eletronicos = 2,
   Informatica = 3,
