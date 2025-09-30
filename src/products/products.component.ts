@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, computed  } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -18,7 +18,7 @@ import { RegisterProductDialogComponent } from '../register-product-dialog/regis
 import { DeleteProductDialogComponent } from '../delete-product-dialog/delete-product-dialog.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
-import { Console } from 'console';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 
 
 @Component({
@@ -32,7 +32,8 @@ import { Console } from 'console';
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
-    MatSlideToggleModule
+    MatSlideToggleModule,
+    MatPaginatorModule
   ],
   templateUrl: './products.component.html',
   styleUrls: ['./products.component.scss']
@@ -42,23 +43,42 @@ export class ProductsComponent implements OnInit {
   loading = signal(false);
   error = signal('');
   categoryOptions = CategoryOptions;
+  private searchTerm: string | undefined;
+
+  // Paginator signals
+  pageSize = signal(10);
+  pageIndex = signal(0);
+
+  allProducts = computed(() => {
+    const all = this.products();
+    const size = this.pageSize();
+    const index = this.pageIndex();
+    const startIndex = index * size;
+    const endIndex = startIndex + size;
+    return all.slice(startIndex, endIndex);
+  });
 
   constructor(
     private productService: ProductApiService,
     private dialog: MatDialog,
     private snackBar: MatSnackBar,
     private router: Router
-  ) { }
+  ) {
+    const navigation = this.router.getCurrentNavigation();
+    this.searchTerm = navigation?.extras?.state?.['search'];
+  }
 
   ngOnInit(): void {
-    const state = history.state as { search?: string };
-    console.log("State recebido:", state);
-
-    if (state?.search) {
-      this.fetchProducts(state.search);
+    if (this.searchTerm) {
+      this.fetchProducts(this.searchTerm);
     } else {
       this.fetchProducts();
     }
+  }
+
+  handlePageEvent(event: PageEvent) {
+    this.pageSize.set(event.pageSize);
+    this.pageIndex.set(event.pageIndex);
   }
 
   fetchProducts(name?: string): void {
@@ -154,7 +174,7 @@ export class ProductsComponent implements OnInit {
 
       if (result) {
         const registredProduct: Product = result;
-        
+
         this.productService.createProduct(registredProduct).subscribe({
           next: (savedProduct) => {
             // SUCESSO!

@@ -46,3 +46,16 @@ h3 {
 }
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+a[mat-button],
+a[mat-flat-button],
+a[mat-raised-button],
+a[mat-stroked-button],
+a[mat-icon-button],
+button[mat-button],
+button[mat-flat-button],
+button[mat-raised-button],
+button[mat-stroked-button],
+button[mat-icon-button] {
+  cursor: pointer !important;
+}

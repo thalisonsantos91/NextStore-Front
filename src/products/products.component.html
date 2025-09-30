@@ -20,8 +20,8 @@
       </thead>
 
       <tbody>
-        <ng-container *ngIf="products().length > 0">
-          <tr *ngFor="let product of products()">
+        <ng-container *ngIf="allProducts().length > 0">
+          <tr *ngFor="let product of allProducts()">
             <td>
               <img [src]="product.image" [alt]="product.name" class="product-image">
               <span>{{ product.name }}</span>
@@ -54,4 +54,12 @@
       </tbody>
     </table>
   </div>
+    <mat-paginator
+    [length]="products().length"
+    [pageSize]="pageSize()"
+    [pageIndex]="pageIndex()"
+    [pageSizeOptions]="[5, 10, 25, 100]"
+    (page)="handlePageEvent($event)"
+    aria-label="Select page of products">
+  </mat-paginator>
 </div>
