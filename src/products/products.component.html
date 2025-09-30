@@ -18,35 +18,31 @@
           <th>Ações</th>
         </tr>
       </thead>
-
       <tbody>
-        <ng-container *ngIf="products().length > 0">
-          <tr *ngFor="let product of products()">
-            <td>
-              <img [src]="product.image" [alt]="product.name" class="product-image">
-              <span>{{ product.name }}</span>
-            </td>
-            <td>{{ getCategoryLabel(product.category) }}</td>
-            <td>{{ product.price | currency:'BRL' }}</td>
-            <td style="text-align: center;">{{ product.stock }}</td>
-            <td>
-              <span class="status-badge" [ngClass]="product.status ? 'status--active' : 'status--inactive'">
-                {{ product.status ? 'Ativo' : 'Inativo' }}
-              </span>
-            </td>
-            <td class="actions-cell">
-              <button class="action-button btn-edit" title="Editar produto" (click)="editProduct(product)">
-                <i class="fa-solid fa-pen-to-square"></i>
-              </button>
-              <button class="action-button btn-delete" title="Excluir produto"
-                (click)="deleteProduct(product.id, product.name)">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-            </td>
-          </tr>
-        </ng-container>
-
-        <tr *ngIf="products().length === 0">
+        <tr *ngFor="let product of products()">
+          <td>
+            <img [src]="product.image" [alt]="product.name" class="product-image">
+            <span>{{ product.name }}</span>
+          </td>
+          <td>{{ getCategoryLabel(product.category) }}</td>
+          <td>{{ product.price | currency:'BRL' }}</td>
+          <td style="text-align: center;">{{ product.stock }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="product.status ? 'status--active' : 'status--inactive'">
+              {{ product.status ? 'Ativo' : 'Inativo' }}
+            </span>
+          </td>
+          <td class="actions-cell">
+            <button class="action-button btn-edit" title="Editar produto" (click)="editProduct(product)">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+            <button class="action-button btn-delete" title="Excluir produto"
+              (click)="deleteProduct(product.id, product.name)">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="allProducts().length === 0 && !loading()">
           <td class="empty-state" colspan="6" style="text-align: center;">
             <p>Nenhum produto encontrado.</p>
           </td>
@@ -54,12 +50,8 @@
       </tbody>
     </table>
   </div>
-    <mat-paginator
-    [length]="products().length"
-    [pageSize]="pageSize()"
-    [pageIndex]="pageIndex()"
-    [pageSizeOptions]="[5, 10, 25, 100]"
-    (page)="handlePageEvent($event)"
-    aria-label="Select page of products">
+
+  <mat-paginator [length]="allProducts().length" [pageSize]="pageSize()" [pageIndex]="pageIndex()"
+    [pageSizeOptions]="[5, 10, 25, 100]" (page)="handlePageEvent($event)" aria-label="Select page of products">
   </mat-paginator>
 </div>

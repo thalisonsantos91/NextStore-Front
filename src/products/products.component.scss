@@ -96,7 +96,7 @@
       text-transform: uppercase;
 
       position: sticky;
-      top: 0; 
+      top: 0;
     }
   }
 
@@ -137,11 +137,6 @@
   }
 }
 
-.actions-cell {
-  display: flex;
-  gap: 0.75rem;
-}
-
 .action-button {
   background: none;
   border: none;
@@ -176,7 +171,7 @@
   }
 }
 
-.product-image{
+.product-image {
   width: 50px;
   height: 50px;
   object-fit: cover;
