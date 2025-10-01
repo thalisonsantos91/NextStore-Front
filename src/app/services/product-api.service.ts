@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Product } from '../models/product.model';
 import { ApiResponse } from '../models/api-response.model';
+import { PagedResult } from '../models/api-response-pagedresult.model';
 
 @Injectable({
   providedIn: 'root'
@@ -32,7 +33,7 @@ export class ProductApiService {
     price?: string,
     pageNumber: number = 1,
     pageSize: number = 10
-  ): Observable<ApiResponse<Product[]>> {
+  ): Observable<PagedResult<Product[]>> {
 
     let params = new HttpParams()
       .set('PageNumber', pageNumber.toString())
@@ -46,7 +47,7 @@ export class ProductApiService {
       params = params.set('Price', price);
     }
 
-    return this.http.get<ApiResponse<Product[]>>(
+    return this.http.get<PagedResult<Product[]>>(
       `${this.apiUrl}/GetProducts`,
       { params }
     );

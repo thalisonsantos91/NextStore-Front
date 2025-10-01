@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, computed  } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -39,17 +39,18 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
   styleUrls: ['./products.component.scss']
 })
 export class ProductsComponent implements OnInit {
-  allProducts  = signal<Product[]>([]);
+  allProducts = signal<Product[]>([]);
   loading = signal(false);
   error = signal('');
   categoryOptions = CategoryOptions;
   private searchTerm: string | undefined;
+  totalRecords = signal(0);
 
   // Paginator signals
   pageSize = signal(10);
   pageIndex = signal(0);
 
-  products  = computed(() => {
+  products = computed(() => {
     const all = this.allProducts();
     const size = this.pageSize();
     const index = this.pageIndex();
@@ -81,7 +82,7 @@ export class ProductsComponent implements OnInit {
     this.pageIndex.set(event.pageIndex);
   }
 
-  fetchProducts(name?: string): void {
+  fetchProducts(name?: string, pageIndex: number = 0, pageSize: number = 10): void {
     this.loading.set(true);
     this.error.set('');
     this.productService
@@ -90,8 +91,8 @@ export class ProductsComponent implements OnInit {
       .subscribe({
         next: (response) => {
           if (response.success && Array.isArray(response.data)) {
-            console.log(response.data);
-            this.allProducts .set(response.data);            
+            this.allProducts.set(response.data);
+            this.totalRecords.set(response.totalRecords);
           } else {
             this.error.set('Formato de dados inválido da API.');
           }
@@ -218,7 +219,7 @@ export class ProductsComponent implements OnInit {
             console.log('Produto excluído com sucesso');
             this.showSuccessFeedback('Produto excluído com sucesso!');
             // Atualize a lista local para refletir a mudança instantaneamente
-            this.allProducts .set(this.allProducts().filter(p => p.id !== productId));
+            this.allProducts.set(this.allProducts().filter(p => p.id !== productId));
           },
           error: (err) => {
             // ERRO!    
