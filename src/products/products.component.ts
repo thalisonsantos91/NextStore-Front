@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, computed } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -19,7 +19,6 @@ import { DeleteProductDialogComponent } from '../delete-product-dialog/delete-pr
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
-
 
 @Component({
   selector: 'app-products',
@@ -46,18 +45,8 @@ export class ProductsComponent implements OnInit {
   private searchTerm: string | undefined;
   totalRecords = signal(0);
 
-  // Paginator signals
   pageSize = signal(10);
   pageIndex = signal(0);
-
-  products = computed(() => {
-    const all = this.allProducts();
-    const size = this.pageSize();
-    const index = this.pageIndex();
-    const startIndex = index * size;
-    const endIndex = startIndex + size;
-    return all.slice(startIndex, endIndex);
-  });
 
   constructor(
     private productService: ProductApiService,
@@ -70,29 +59,29 @@ export class ProductsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (this.searchTerm) {
-      this.fetchProducts(this.searchTerm);
-    } else {
-      this.fetchProducts();
-    }
+    this.fetchProducts(this.searchTerm, this.pageIndex(), this.pageSize());
   }
 
   handlePageEvent(event: PageEvent) {
     this.pageSize.set(event.pageSize);
     this.pageIndex.set(event.pageIndex);
+
+    let pageIndexCurrented = event.pageIndex + 1;
+
+    this.fetchProducts(this.searchTerm, pageIndexCurrented, event.pageSize);
   }
 
   fetchProducts(name?: string, pageIndex: number = 0, pageSize: number = 10): void {
     this.loading.set(true);
     this.error.set('');
     this.productService
-      .getProducts(name)
+      .getProducts(name, undefined, pageIndex, pageSize) 
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (response) => {
           if (response.success && Array.isArray(response.data)) {
-            this.allProducts.set(response.data);
-            this.totalRecords.set(response.totalRecords);
+            this.allProducts.set(response.data);      
+            this.totalRecords.set(response.totalRecords); 
           } else {
             this.error.set('Formato de dados inválido da API.');
           }
@@ -119,34 +108,21 @@ export class ProductsComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(result => {
-
       if (result) {
         const updatedProduct: Product = result;
 
         this.productService.updateProduct(updatedProduct).subscribe({
           next: (savedProduct) => {
-            // SUCESSO!
-            console.log('Produto salvo com sucesso:', savedProduct);
-            this.showSuccessFeedback('Produto atualizado com sucesso!');
-
-            // Opcional: Atualize a lista local para refletir a mudança instantaneamente
-            this.updateProductInList(savedProduct.success ? savedProduct.data : updatedProduct);
+            this.showSuccessFeedback('Produto atualizado com sucesso!');            
+            this.fetchProducts(this.searchTerm, this.pageIndex(), this.pageSize());
+            console.log(this.pageIndex(), this.pageSize());
           },
           error: (err) => {
-            // ERRO!
-            console.error('Erro ao salvar o produto:', err);
             this.showErrorFeedback('Falha ao atualizar o produto. Tente novamente.');
           }
         });
       }
     });
-  }
-
-  private updateProductInList(updatedProduct: Product): void {
-    const index = this.products().findIndex(p => p.id === updatedProduct.id);
-    if (index !== -1) {
-      this.products()[index] = updatedProduct;
-    }
   }
 
   addProduct(): void {
@@ -171,23 +147,16 @@ export class ProductsComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(result => {
-
       if (result) {
         const registredProduct: Product = result;
-
         this.productService.createProduct(registredProduct).subscribe({
-          next: (savedProduct) => {
-            // SUCESSO!
-            console.log('Produto salvo com sucesso:', savedProduct);
+          next: () => {
             this.showSuccessFeedback('Produto cadastrado com sucesso!');
-
-            // Opcional: Atualize a lista local para refletir a mudança instantaneamente
-            this.fetchProducts();
+            // 🔹 Recarrega a primeira página
+            this.fetchProducts(this.searchTerm, 0, this.pageSize());
           },
-          error: (err) => {
-            // ERRO!
-            console.error('Erro ao salvar o produto:', err);
-            this.showErrorFeedback('Falha ao atualizar o produto. Tente novamente.');
+          error: () => {
+            this.showErrorFeedback('Falha ao cadastrar o produto. Tente novamente.');
           }
         });
       }
@@ -210,20 +179,13 @@ export class ProductsComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(result => {
-
       if (result) {
-        const updatedProduct: Product = result;
         this.productService.deleteProduct(productId).subscribe({
           next: () => {
-            // SUCESSO!
-            console.log('Produto excluído com sucesso');
-            this.showSuccessFeedback('Produto excluído com sucesso!');
-            // Atualize a lista local para refletir a mudança instantaneamente
-            this.allProducts.set(this.allProducts().filter(p => p.id !== productId));
+            this.showSuccessFeedback('Produto excluído com sucesso!');            
+            this.fetchProducts(this.searchTerm, this.pageIndex(), this.pageSize());
           },
-          error: (err) => {
-            // ERRO!    
-            console.error('Erro ao excluir o produto:', err);
+          error: () => {
             this.showErrorFeedback('Falha ao excluir o produto. Tente novamente.');
           }
         });

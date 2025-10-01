@@ -19,7 +19,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let product of products()">
+        <tr *ngFor="let product of allProducts()">
           <td>
             <img [src]="product.image" [alt]="product.name" class="product-image">
             <span>{{ product.name }}</span>
