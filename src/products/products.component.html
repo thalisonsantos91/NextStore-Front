@@ -1,11 +1,22 @@
 <div class="products-container">
   <header class="page-header">
-    <h1>Gerenciamento de Produtos</h1>
+    <h2>Gerenciamento de Produtos</h2>
     <button class="btn btn-primary" (click)="addProduct()">
       <span>Adicionar Novo Produto</span>
     </button>
   </header>
 
+  <div class="d-flex align-items-center">
+    <label for="orderBySelect" class="me-2 ordering">Ordernar por</label>
+    <select id="orderBySelect" class="form-select" style="width: 10rem;">
+      <option selected>(Selecione)</option>
+      <option value="1">Menor Preço</option>
+      <option value="2">Maior Preço</option>
+      <option value="3">Destaque</option>
+    </select>
+  </div>
+
+  <br>
   <div class="table-wrapper">
     <table class="products-table">
       <thead>
@@ -13,8 +24,8 @@
           <th>Produto</th>
           <th>Categoria</th>
           <th>Preço</th>
-          <th>Estoque</th>
-          <th>Status</th>
+          <th style="text-align: center;">Estoque</th>
+          <th style="text-align: center;">Status</th>
           <th>Ações</th>
         </tr>
       </thead>
@@ -27,9 +38,9 @@
           <td>{{ getCategoryLabel(product.category) }}</td>
           <td>{{ product.price | currency:'BRL' }}</td>
           <td style="text-align: center;">{{ product.stock }}</td>
-          <td>
-            <span class="status-badge" [ngClass]="product.status ? 'status--active' : 'status--inactive'">
-              {{ product.status ? 'Ativo' : 'Inativo' }}
+          <td style="text-align: center;">
+            <span class="status-badge" [ngClass]="product.status ? 'status--active' : 'status--inactive'" >
+              {{ product.status ? 'Disponível' : 'Indisponível' }}
             </span>
           </td>
           <td class="actions-cell">
