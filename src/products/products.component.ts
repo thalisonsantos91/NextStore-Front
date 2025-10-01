@@ -66,22 +66,20 @@ export class ProductsComponent implements OnInit {
     this.pageSize.set(event.pageSize);
     this.pageIndex.set(event.pageIndex);
 
-    let pageIndexCurrented = event.pageIndex + 1;
-
-    this.fetchProducts(this.searchTerm, pageIndexCurrented, event.pageSize);
+    this.fetchProducts(this.searchTerm, this.getApiPageIndex(), this.pageSize());
   }
 
   fetchProducts(name?: string, pageIndex: number = 0, pageSize: number = 10): void {
     this.loading.set(true);
     this.error.set('');
     this.productService
-      .getProducts(name, undefined, pageIndex, pageSize) 
+      .getProducts(name, undefined, pageIndex, pageSize)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (response) => {
           if (response.success && Array.isArray(response.data)) {
-            this.allProducts.set(response.data);      
-            this.totalRecords.set(response.totalRecords); 
+            this.allProducts.set(response.data);
+            this.totalRecords.set(response.totalRecords);
           } else {
             this.error.set('Formato de dados inválido da API.');
           }
@@ -113,9 +111,8 @@ export class ProductsComponent implements OnInit {
 
         this.productService.updateProduct(updatedProduct).subscribe({
           next: (savedProduct) => {
-            this.showSuccessFeedback('Produto atualizado com sucesso!');            
-            this.fetchProducts(this.searchTerm, this.pageIndex(), this.pageSize());
-            console.log(this.pageIndex(), this.pageSize());
+            this.showSuccessFeedback('Produto atualizado com sucesso!');
+            this.fetchProducts(this.searchTerm, this.getApiPageIndex(), this.pageSize());
           },
           error: (err) => {
             this.showErrorFeedback('Falha ao atualizar o produto. Tente novamente.');
@@ -153,7 +150,7 @@ export class ProductsComponent implements OnInit {
           next: () => {
             this.showSuccessFeedback('Produto cadastrado com sucesso!');
             // 🔹 Recarrega a primeira página
-            this.fetchProducts(this.searchTerm, 0, this.pageSize());
+            this.fetchProducts(this.searchTerm, 1, this.pageSize());
           },
           error: () => {
             this.showErrorFeedback('Falha ao cadastrar o produto. Tente novamente.');
@@ -182,8 +179,8 @@ export class ProductsComponent implements OnInit {
       if (result) {
         this.productService.deleteProduct(productId).subscribe({
           next: () => {
-            this.showSuccessFeedback('Produto excluído com sucesso!');            
-            this.fetchProducts(this.searchTerm, this.pageIndex(), this.pageSize());
+            this.showSuccessFeedback('Produto excluído com sucesso!');
+            this.fetchProducts(this.searchTerm, this.getApiPageIndex(), this.pageSize());
           },
           error: () => {
             this.showErrorFeedback('Falha ao excluir o produto. Tente novamente.');
@@ -191,6 +188,10 @@ export class ProductsComponent implements OnInit {
         });
       }
     });
+  }
+
+  private getApiPageIndex(): number {
+    return this.pageIndex() + 1;
   }
 
   private showSuccessFeedback(message: string): void {
