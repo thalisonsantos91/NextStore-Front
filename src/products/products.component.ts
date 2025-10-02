@@ -39,6 +39,7 @@ import { Subject } from 'rxjs';
   styleUrls: ['./products.component.scss']
 })
 export class ProductsComponent implements OnInit, OnDestroy {
+  selectedOrder: any;
   allProducts = signal<Product[]>([]);
   loading = signal(false);
   error = signal('');
@@ -65,9 +66,9 @@ export class ProductsComponent implements OnInit, OnDestroy {
         distinctUntilChanged(), // Só emite se o valor realmente mudar
         takeUntil(this.destroy$) // Garante o unsubscribe quando o componente for destruído
       )
-      .subscribe(term => {        
-        this.currentSearchTerm = term;       
-        this.pageIndex.set(0);        
+      .subscribe(term => {
+        this.currentSearchTerm = term;
+        this.pageIndex.set(0);
         this.fetchProducts(term, 0, this.pageSize());
       });
   }
@@ -82,6 +83,21 @@ export class ProductsComponent implements OnInit, OnDestroy {
     this.pageIndex.set(event.pageIndex);
 
     this.fetchProducts(this.currentSearchTerm, this.getApiPageIndex(), this.pageSize());
+  }
+
+  onOrderChange() {
+    this.productService.SearchOrderedQuery(this.selectedOrder).subscribe({
+      next: (response) => {
+        if (response.success && Array.isArray(response.data)) {
+          this.allProducts.set(response.data);
+        } else {
+          this.error.set('Formato de dados inválido da API.');
+        }
+      },
+      error: () => {
+        this.error.set('Erro ao carregar produtos');
+      }
+    });
   }
 
   fetchProducts(name?: string, pageIndex: number = 0, pageSize: number = 10): void {

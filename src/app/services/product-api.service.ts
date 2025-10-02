@@ -72,4 +72,36 @@ export class ProductApiService {
       `${this.apiUrl}/DeleteProduct/${id}`
     );
   }
+
+  SearchOrderedQuery(
+    optionOrder: string
+  ): Observable<ApiResponse<Product[]>> {
+
+    let orderParamValue: string;
+
+    switch (optionOrder) {
+      case '1':
+        orderParamValue = 'availability';
+        break;
+      case '2':
+        orderParamValue = 'highestPrice';
+        break;
+      case '3':
+        orderParamValue = 'lowestPrice';
+        break;
+      case '4':
+        orderParamValue = 'featuredProducts';
+        break;
+      default:
+        orderParamValue = 'availability';
+        break;
+    }
+       
+    const params = new HttpParams().set(orderParamValue, 'true'); 
+
+    return this.http.get<ApiResponse<Product[]>>(
+      `${this.apiUrl}/SearchOrdered`,
+      { params: params }
+    );
+  }
 }

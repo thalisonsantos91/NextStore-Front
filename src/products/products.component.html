@@ -7,14 +7,16 @@
   </header>
 
   <div class="d-flex align-items-center">
-    <label for="orderBySelect" class="me-2 ordering">Ordernar por</label>
-    <select id="orderBySelect" class="form-select" style="width: 10rem;">
+    <label for="orderBySelect" class="me-2 ordering">Ordenar por</label>
+    <select id="orderBySelect" class="form-select" style="width: 10rem;" [(ngModel)]="selectedOrder"
+      (change)="onOrderChange()">
       <option selected value="1">Disponibilidade</option>
       <option value="2">Maior Preço</option>
       <option value="3">Menor Preço</option>
       <option value="4">Destaque</option>
     </select>
   </div>
+
 
   <br>
   <div class="table-wrapper">
@@ -39,7 +41,7 @@
           <td>{{ product.price | currency:'BRL' }}</td>
           <td style="text-align: center;">{{ product.stock }}</td>
           <td style="text-align: center;">
-            <span class="status-badge" [ngClass]="product.status ? 'status--active' : 'status--inactive'" >
+            <span class="status-badge" [ngClass]="product.status ? 'status--active' : 'status--inactive'">
               {{ product.status ? 'Disponível' : 'Indisponível' }}
             </span>
           </td>
