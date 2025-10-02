@@ -28,7 +28,7 @@
 
         <!-- Input com evento -->
         <input type="text" class="search-input" placeholder="Buscar produtos..." [(ngModel)]="nome"
-          (keyup)="fetchProductsForName(nome)" />
+          (keyup)="onSearchChange(nome)" />
 
         <!-- Dropdown de resultados -->
         <ul class="search-dropdown" *ngIf="showDropdown()">

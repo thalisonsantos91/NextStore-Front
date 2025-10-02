@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
 
 import { Product } from '../app/models/product.model';
 import { ProductApiService } from '../app/services/product-api.service';
-import { finalize } from 'rxjs/operators';
+import { finalize, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 import { CategoryOptions } from '../app/enums/category.options';
 import { CategoryLabels } from '../app/enums/category.labels';
 import { Category } from '../app/enums/category.enum';
@@ -17,8 +17,9 @@ import { EditProductDialogComponent } from '../edit-product-dialog/edit-product-
 import { RegisterProductDialogComponent } from '../register-product-dialog/register-product-dialog.component';
 import { DeleteProductDialogComponent } from '../delete-product-dialog/delete-product-dialog.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { Router } from '@angular/router';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { SearchService } from '../app/services/search.service';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-products',
@@ -37,12 +38,14 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
   templateUrl: './products.component.html',
   styleUrls: ['./products.component.scss']
 })
-export class ProductsComponent implements OnInit {
+export class ProductsComponent implements OnInit, OnDestroy {
   allProducts = signal<Product[]>([]);
   loading = signal(false);
   error = signal('');
   categoryOptions = CategoryOptions;
-  private searchTerm: string | undefined;
+  private currentSearchTerm: string = '';
+  private destroy$ = new Subject<void>();
+
   totalRecords = signal(0);
 
   pageSize = signal(10);
@@ -52,21 +55,33 @@ export class ProductsComponent implements OnInit {
     private productService: ProductApiService,
     private dialog: MatDialog,
     private snackBar: MatSnackBar,
-    private router: Router
-  ) {
-    const navigation = this.router.getCurrentNavigation();
-    this.searchTerm = navigation?.extras?.state?.['search'];
-  }
+    private searchService: SearchService
+  ) { }
 
   ngOnInit(): void {
-    this.fetchProducts(this.searchTerm, this.pageIndex(), this.pageSize());
+    this.searchService.searchTerm$
+      .pipe(
+        debounceTime(300), // Evita buscas a cada tecla, esperando 300ms
+        distinctUntilChanged(), // Só emite se o valor realmente mudar
+        takeUntil(this.destroy$) // Garante o unsubscribe quando o componente for destruído
+      )
+      .subscribe(term => {        
+        this.currentSearchTerm = term;       
+        this.pageIndex.set(0);        
+        this.fetchProducts(term, 0, this.pageSize());
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   handlePageEvent(event: PageEvent) {
     this.pageSize.set(event.pageSize);
     this.pageIndex.set(event.pageIndex);
 
-    this.fetchProducts(this.searchTerm, this.getApiPageIndex(), this.pageSize());
+    this.fetchProducts(this.currentSearchTerm, this.getApiPageIndex(), this.pageSize());
   }
 
   fetchProducts(name?: string, pageIndex: number = 0, pageSize: number = 10): void {
@@ -112,7 +127,7 @@ export class ProductsComponent implements OnInit {
         this.productService.updateProduct(updatedProduct).subscribe({
           next: (savedProduct) => {
             this.showSuccessFeedback('Produto atualizado com sucesso!');
-            this.fetchProducts(this.searchTerm, this.getApiPageIndex(), this.pageSize());
+            this.fetchProducts(this.currentSearchTerm, this.getApiPageIndex(), this.pageSize());
           },
           error: (err) => {
             this.showErrorFeedback('Falha ao atualizar o produto. Tente novamente.');
@@ -150,7 +165,7 @@ export class ProductsComponent implements OnInit {
           next: () => {
             this.showSuccessFeedback('Produto cadastrado com sucesso!');
             // 🔹 Recarrega a primeira página
-            this.fetchProducts(this.searchTerm, 1, this.pageSize());
+            this.fetchProducts(this.currentSearchTerm, 1, this.pageSize());
           },
           error: () => {
             this.showErrorFeedback('Falha ao cadastrar o produto. Tente novamente.');
@@ -180,7 +195,7 @@ export class ProductsComponent implements OnInit {
         this.productService.deleteProduct(productId).subscribe({
           next: () => {
             this.showSuccessFeedback('Produto excluído com sucesso!');
-            this.fetchProducts(this.searchTerm, this.getApiPageIndex(), this.pageSize());
+            this.fetchProducts(this.currentSearchTerm, this.getApiPageIndex(), this.pageSize());
           },
           error: () => {
             this.showErrorFeedback('Falha ao excluir o produto. Tente novamente.');
