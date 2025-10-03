@@ -10,7 +10,8 @@
     <label for="orderBySelect" class="me-2 ordering">Ordenar por</label>
     <select id="orderBySelect" class="form-select" style="width: 10rem;" [(ngModel)]="selectedOrder"
       (change)="onOrderChange()">
-      <option selected value="1">Disponibilidade</option>
+      <option value="0">(Selecione)</option>
+      <option value="1">Disponibilidade</option>
       <option value="2">Maior Preço</option>
       <option value="3">Menor Preço</option>
       <option value="4">Destaque</option>

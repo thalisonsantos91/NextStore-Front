@@ -93,10 +93,16 @@ export class ProductApiService {
         orderParamValue = 'featuredProducts';
         break;
       default:
-        orderParamValue = 'availability';
+        orderParamValue = '';
         break;
     }
        
+    if (orderParamValue === '') {
+      return this.http.get<ApiResponse<Product[]>>(
+        `${this.apiUrl}/SearchOrdered`
+      );
+      
+    }
     const params = new HttpParams().set(orderParamValue, 'true'); 
 
     return this.http.get<ApiResponse<Product[]>>(

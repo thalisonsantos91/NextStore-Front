@@ -39,7 +39,7 @@ import { Subject } from 'rxjs';
   styleUrls: ['./products.component.scss']
 })
 export class ProductsComponent implements OnInit, OnDestroy {
-  selectedOrder: any;
+  public selectedOrder: string = '0';
   allProducts = signal<Product[]>([]);
   loading = signal(false);
   error = signal('');
@@ -71,6 +71,8 @@ export class ProductsComponent implements OnInit, OnDestroy {
         this.pageIndex.set(0);
         this.fetchProducts(term, 0, this.pageSize());
       });
+
+    this.onOrderChange()
   }
 
   ngOnDestroy(): void {
