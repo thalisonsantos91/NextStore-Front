@@ -70,9 +70,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
         this.currentSearchTerm = term;
         this.pageIndex.set(0);
         this.fetchProducts(term, 0, this.pageSize());
-      });
-
-    this.onOrderChange()
+      });   
   }
 
   ngOnDestroy(): void {
