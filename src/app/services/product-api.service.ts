@@ -75,7 +75,7 @@ export class ProductApiService {
 
   SearchOrderedQuery(
     optionOrder: string
-  ): Observable<ApiResponse<Product[]>> {
+  ): Observable<PagedResult<Product[]>> {
 
     let orderParamValue: string;
 
@@ -98,14 +98,14 @@ export class ProductApiService {
     }
        
     if (orderParamValue === '') {
-      return this.http.get<ApiResponse<Product[]>>(
+      return this.http.get<PagedResult<Product[]>>(
         `${this.apiUrl}/SearchOrdered`
       );
       
     }
     const params = new HttpParams().set(orderParamValue, 'true'); 
 
-    return this.http.get<ApiResponse<Product[]>>(
+    return this.http.get<PagedResult<Product[]>>(
       `${this.apiUrl}/SearchOrdered`,
       { params: params }
     );

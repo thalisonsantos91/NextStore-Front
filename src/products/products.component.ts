@@ -90,6 +90,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
       next: (response) => {
         if (response.success && Array.isArray(response.data)) {
           this.allProducts.set(response.data);
+          this.totalRecords.set(response.totalRecords);
         } else {
           this.error.set('Formato de dados inválido da API.');
         }
