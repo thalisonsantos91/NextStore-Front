@@ -2,7 +2,7 @@ export interface Order {
     id: string,
     orderDate: string,
     customerName: string,
-    items: number,
+    items: string,
     totalValue: string,    
     orderStatus: 'Pendente' | 'Processando' | 'Enviado' | 'Entregue' | 'Cancelado'
 }

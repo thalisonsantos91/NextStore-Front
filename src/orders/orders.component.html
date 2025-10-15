@@ -18,11 +18,11 @@
       </thead>
 
       <tbody>
-        <ng-container *ngIf="orders().length > 0">
-          <tr *ngFor="let order of orders()">
+        <ng-container *ngIf="allOrders().length > 0">
+          <tr *ngFor="let order of allOrders()">
             <td>#{{ order.id }}</td>
-            <td>{{ order.customerName }}</td>
-            <td>{{ order.items }}</td>
+            <td>{{ "João Apolinario" }}</td>
+            <td>{{ order.items.length + " item(s)" }}</td>
             <td>{{ order.totalValue | currency:'BRL' }}</td>
             <td>{{ order.orderStatus }}</td>
             <td>{{ order.orderDate | date:'dd/MM/yyyy' }}</td>
@@ -34,12 +34,16 @@
           </tr>
         </ng-container>
 
-        <tr *ngIf="orders().length === 0">
+        <tr *ngIf="allOrders().length === 0">
           <td class="empty-state" style="text-align: center;" colspan="7">
-           <p>Nenhum pedido encontrado.</p>
+            <p>Nenhum pedido encontrado.</p>
           </td>
         </tr>
       </tbody>
     </table>
   </div>
+
+  <mat-paginator [length]="totalRecords()" [pageSize]="pageSize()" [pageIndex]="pageIndex()"
+    [pageSizeOptions]="[5, 10, 25, 100]" (page)="handlePageEvent($event)" aria-label="Select page of products">
+  </mat-paginator>
 </div>

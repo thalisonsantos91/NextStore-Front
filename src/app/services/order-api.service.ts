@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Order } from '../models/order.model';
 import { ApiResponse } from '../models/api-response.model';
+import { PagedResult } from '../models/api-response-pagedresult.model';
 
 @Injectable({
   providedIn: 'root'
@@ -19,53 +20,57 @@ export class OrderApiService {
 * Busca todos os pedidos.
 * @returns Um Observable com todos os pedidos ativos e inativos.
 */
-  GetOrders(
-    name?: string,
-    price?: string,
+  getOrders(
+    orderDate?: string,
+    totalValue?: string,
+    orderStatus?: string,
     pageNumber: number = 1,
     pageSize: number = 10
-  ): Observable<ApiResponse<Order[]>> {
+  ): Observable<PagedResult<Order[]>> {
 
     let params = new HttpParams()
       .set('PageNumber', pageNumber.toString())
       .set('PageSize', pageSize.toString())
       .set('_t', new Date().getTime().toString());
 
-    if (name) {
-      params = params.set('Name', name);
+    if (orderDate) {
+      params = params.set('OrderDate', orderDate);
     }
-    if (price) {
-      params = params.set('Price', price);
+    if (totalValue) {
+      params = params.set('TotalValue', totalValue);
     }
-
-    return this.http.get<ApiResponse<Order[]>>(
+    if( orderStatus) {
+      params = params.set('OrderStatus', orderStatus);
+    }
+    
+    return this.http.get<PagedResult<Order[]>>(
       `${this.apiUrl}/GetOrders`,
       { params }
     );
   }
 
-  CreateOrder(Order: Order): Observable<ApiResponse<Order>> {
+  createOrder(Order: Order): Observable<ApiResponse<Order>> {
     return this.http.post<ApiResponse<Order>>(
       `${this.apiUrl}/CreateOrder`,
       Order
     );
   }
 
-  UpdateOrder(Order: Order): Observable<ApiResponse<Order>> {
+  updateOrder(Order: Order): Observable<ApiResponse<Order>> {
     return this.http.put<ApiResponse<Order>>(
       `${this.apiUrl}/UpdateOrder/${Order.id}`,
       Order
     );
   }
 
-  UpdateStatusOrder(Order: Order): Observable<ApiResponse<Order>> {
+  updateStatusOrder(Order: Order): Observable<ApiResponse<Order>> {
     return this.http.put<ApiResponse<Order>>(
       `${this.apiUrl}/UpdateStatusOrder/${Order.id}`,
       Order
     );
   }
 
-  DeleteOrder(id: string): Observable<ApiResponse<null>> {
+  deleteOrder(id: string): Observable<ApiResponse<null>> {
     return this.http.delete<ApiResponse<null>>(
       `${this.apiUrl}/DeleteOrder/${id}`
     );
