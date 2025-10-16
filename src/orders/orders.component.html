@@ -20,15 +20,18 @@
       <tbody>
         <ng-container *ngIf="allOrders().length > 0">
           <tr *ngFor="let order of allOrders()">
-            <td>#{{ order.id }}</td>
+            <td>#{{ order.id.substring(0,8) }}</td>
             <td>{{ "João Apolinario" }}</td>
             <td>{{ order.items.length + " item(s)" }}</td>
             <td>{{ order.totalValue | currency:'BRL' }}</td>
             <td>{{ order.orderStatus }}</td>
             <td>{{ order.orderDate | date:'dd/MM/yyyy' }}</td>
             <td>
-              <button mat-icon-button aria-label="Ver detalhes do pedido">
-                <mat-icon>visibility</mat-icon>
+              <button class="action-button btn-show" title="Ver detalhes do pedido">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+              <button class="action-button btn-delete" title="Excluir produto">
+                <i class="fa-solid fa-trash-can"></i>
               </button>
             </td>
           </tr>
