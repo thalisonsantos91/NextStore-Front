@@ -42,7 +42,6 @@ export class ProductsComponent implements OnInit, OnDestroy {
   public selectedOrder: string = '0';
   allProducts = signal<Product[]>([]);
   loading = signal(false);
-  error = signal('');
   categoryOptions = CategoryOptions;
   private currentSearchTerm: string = '';
   private destroy$ = new Subject<void>();
@@ -70,7 +69,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
         this.currentSearchTerm = term;
         this.pageIndex.set(0);
         this.fetchProducts(term, 0, this.pageSize());
-      });   
+      });
   }
 
   ngOnDestroy(): void {
@@ -92,18 +91,17 @@ export class ProductsComponent implements OnInit, OnDestroy {
           this.allProducts.set(response.data);
           this.totalRecords.set(response.totalRecords);
         } else {
-          this.error.set('Formato de dados inválido da API.');
+          this.showErrorFeedback(response.mensage);
         }
       },
       error: () => {
-        this.error.set('Erro ao carregar produtos');
+        this.showErrorFeedback('Erro ao carregar produtos');
       }
     });
   }
 
-  fetchProducts(name?: string, pageIndex: number = 0, pageSize: number = 10): void {
+  fetchProducts(name?: string, pageIndex: number = 0, pageSize: number = 10, showFeedback: boolean = true): void {
     this.loading.set(true);
-    this.error.set('');
     this.productService
       .getProducts(name, undefined, pageIndex, pageSize)
       .pipe(finalize(() => this.loading.set(false)))
@@ -112,15 +110,22 @@ export class ProductsComponent implements OnInit, OnDestroy {
           if (response.success && Array.isArray(response.data)) {
             this.allProducts.set(response.data);
             this.totalRecords.set(response.totalRecords);
+
+            if (showFeedback)
+              this.showSuccessFeedback(response.mensage ?? 'Produtos carregados com sucesso!');
+
           } else {
-            this.error.set('Formato de dados inválido da API.');
+            this.showErrorFeedback(response.mensage ?? 'Formato de dados inválido ou erro ao buscar produtos.');
           }
         },
-        error: () => {
-          this.error.set('Erro ao carregar produtos');
+        error: (error) => {
+          const apiMessage = error?.error?.message;
+          this.showErrorFeedback(apiMessage ?? 'Erro ao carregar produtos');
         }
       });
   }
+
+
 
   getCategoryLabel(cat: Category | number | string): string {
     const id = Number(cat) as Category;
@@ -140,14 +145,14 @@ export class ProductsComponent implements OnInit, OnDestroy {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         const updatedProduct: Product = result;
-
         this.productService.updateProduct(updatedProduct).subscribe({
-          next: (savedProduct) => {
-            this.showSuccessFeedback('Produto atualizado com sucesso!');
-            this.fetchProducts(this.currentSearchTerm, this.getApiPageIndex(), this.pageSize());
+          next: (response) => {
+            this.showSuccessFeedback(response.message);
+            this.fetchProducts(this.currentSearchTerm, this.getApiPageIndex(), this.pageSize(), false);
           },
-          error: (err) => {
-            this.showErrorFeedback('Falha ao atualizar o produto. Tente novamente.');
+          error: (error) => {
+            const apiMessage = error?.error?.message;
+            this.showErrorFeedback(apiMessage ?? 'Falha ao atualizar o produto. Tente novamente.');
           }
         });
       }
@@ -179,13 +184,13 @@ export class ProductsComponent implements OnInit, OnDestroy {
       if (result) {
         const registredProduct: Product = result;
         this.productService.createProduct(registredProduct).subscribe({
-          next: () => {
-            this.showSuccessFeedback('Produto cadastrado com sucesso!');
-            // 🔹 Recarrega a primeira página
-            this.fetchProducts(this.currentSearchTerm, 1, this.pageSize());
+          next: (response) => {
+            this.showSuccessFeedback(response.message ?? 'Produto cadastrado com sucesso!');
+            this.fetchProducts(this.currentSearchTerm, 1, this.pageSize(), false);
           },
-          error: () => {
-            this.showErrorFeedback('Falha ao cadastrar o produto. Tente novamente.');
+          error: (error) => {
+            const apiMessage = error?.error?.message;
+            this.showErrorFeedback(apiMessage ?? 'Falha ao cadastrar o produto. Tente novamente.');
           }
         });
       }
@@ -210,12 +215,13 @@ export class ProductsComponent implements OnInit, OnDestroy {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         this.productService.deleteProduct(productId).subscribe({
-          next: () => {
-            this.showSuccessFeedback('Produto excluído com sucesso!');
-            this.fetchProducts(this.currentSearchTerm, this.getApiPageIndex(), this.pageSize());
+          next: (response) => {
+            this.showSuccessFeedback(response.message ?? 'Produto excluído com sucesso!');
+            this.fetchProducts(this.currentSearchTerm, this.getApiPageIndex(), this.pageSize(), false);
           },
-          error: () => {
-            this.showErrorFeedback('Falha ao excluir o produto. Tente novamente.');
+          error: (error) => {
+            const apiMessage = error?.error?.message;
+            this.showErrorFeedback(apiMessage ?? 'Falha ao excluir o produto. Tente novamente.');
           }
         });
       }
@@ -237,7 +243,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
 
   private showErrorFeedback(message: string): void {
     this.snackBar.open(message, 'Fechar', {
-      duration: 5000,
+      duration: 3000,
       panelClass: ['snackbar-error'],
       horizontalPosition: 'right',
       verticalPosition: 'top'
