@@ -21,7 +21,7 @@
         <ng-container *ngIf="allOrders().length > 0">
           <tr *ngFor="let order of allOrders()">
             <td>#{{ order.id.substring(0,8) }}</td>
-            <td>{{ "João Apolinario" }}</td>
+            <td>{{ order.customerName }}</td>
             <td>{{ order.items.length + " item(s)" }}</td>
             <td>{{ order.totalValue | currency:'BRL' }}</td>
             <td>{{ order.orderStatus }}</td>
