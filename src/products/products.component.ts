@@ -39,12 +39,13 @@ import { Subject } from 'rxjs';
   styleUrls: ['./products.component.scss']
 })
 export class ProductsComponent implements OnInit, OnDestroy {
-  public selectedOrder: string = '0';
+  public selectedProduct: string = '0';
   allProducts = signal<Product[]>([]);
   loading = signal(false);
   categoryOptions = CategoryOptions;
   private currentSearchTerm: string = '';
   private destroy$ = new Subject<void>();
+  public errorMessage: string = '';
 
   totalRecords = signal(0);
 
@@ -84,8 +85,8 @@ export class ProductsComponent implements OnInit, OnDestroy {
     this.fetchProducts(this.currentSearchTerm, this.getApiPageIndex(), this.pageSize());
   }
 
-  onOrderChange() {
-    this.productService.SearchOrderedQuery(this.selectedOrder).subscribe({
+  onProductChange() {
+    this.productService.SearchOrderedQuery(this.selectedProduct).subscribe({
       next: (response) => {
         if (response.success && Array.isArray(response.data)) {
           this.allProducts.set(response.data);
@@ -119,8 +120,8 @@ export class ProductsComponent implements OnInit, OnDestroy {
           }
         },
         error: (error) => {
-          const apiMessage = error?.error?.message;
-          this.showErrorFeedback(apiMessage ?? 'Erro ao carregar produtos');
+          this.errorMessage  = error?.error?.message;
+          this.showErrorFeedback(this.errorMessage ?? 'Erro ao carregar produtos');
         }
       });
   }
@@ -151,8 +152,8 @@ export class ProductsComponent implements OnInit, OnDestroy {
             this.fetchProducts(this.currentSearchTerm, this.getApiPageIndex(), this.pageSize(), false);
           },
           error: (error) => {
-            const apiMessage = error?.error?.message;
-            this.showErrorFeedback(apiMessage ?? 'Falha ao atualizar o produto. Tente novamente.');
+            this.errorMessage  = error?.error?.message;
+            this.showErrorFeedback(this.errorMessage  ?? 'Falha ao atualizar o produto. Tente novamente.');
           }
         });
       }
@@ -189,8 +190,8 @@ export class ProductsComponent implements OnInit, OnDestroy {
             this.fetchProducts(this.currentSearchTerm, 1, this.pageSize(), false);
           },
           error: (error) => {
-            const apiMessage = error?.error?.message;
-            this.showErrorFeedback(apiMessage ?? 'Falha ao cadastrar o produto. Tente novamente.');
+            this.errorMessage  = error?.error?.message;
+            this.showErrorFeedback(this.errorMessage  ?? 'Falha ao cadastrar o produto. Tente novamente.');
           }
         });
       }
@@ -220,8 +221,8 @@ export class ProductsComponent implements OnInit, OnDestroy {
             this.fetchProducts(this.currentSearchTerm, this.getApiPageIndex(), this.pageSize(), false);
           },
           error: (error) => {
-            const apiMessage = error?.error?.message;
-            this.showErrorFeedback(apiMessage ?? 'Falha ao excluir o produto. Tente novamente.');
+            this.errorMessage  = error?.error?.message;
+            this.showErrorFeedback(this.errorMessage  ?? 'Falha ao excluir o produto. Tente novamente.');
           }
         });
       }

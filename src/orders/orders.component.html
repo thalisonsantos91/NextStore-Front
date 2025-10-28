@@ -3,6 +3,21 @@
     <h2>Gerenciamento de Pedidos</h2>
   </header>
 
+    <div class="d-flex align-items-center">
+    <label for="orderBySelect" class="me-2 ordering">Ordenar por</label>
+    <select id="orderBySelect" class="form-select" style="width: 10rem;" [(ngModel)]="selectedOrder"
+      (change)="onOrderChange()">
+      <option value="0">Todos os status</option>
+      <option value="1">Criado</option>
+      <option value="2">Pendente</option>
+      <option value="3">Processando</option>
+      <option value="4">Enviado</option>
+      <option value="5">Entregue</option>
+      <option value="6">Cancelado</option>
+    </select>
+  </div>
+
+  <br>
   <div class="table-wrapper">
     <table class="orders-table">
       <thead>

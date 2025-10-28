@@ -8,8 +8,8 @@
 
   <div class="d-flex align-items-center">
     <label for="orderBySelect" class="me-2 ordering">Ordenar por</label>
-    <select id="orderBySelect" class="form-select" style="width: 10rem;" [(ngModel)]="selectedOrder"
-      (change)="onOrderChange()">
+    <select id="orderBySelect" class="form-select" style="width: 10rem;" [(ngModel)]="selectedProduct"
+      (change)="onProductChange()">
       <option value="0">(Selecione)</option>
       <option value="1">Disponibilidade</option>
       <option value="2">Maior Preço</option>

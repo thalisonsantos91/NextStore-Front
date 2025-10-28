@@ -1,4 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Order } from '../app/models/order.model';
 import { CommonModule } from '@angular/common';
 import { OrderApiService } from '../app/services/order-api.service';
@@ -12,20 +13,22 @@ import { DeleteOrderDialogComponent } from '../delete-order-dialog/delete-order-
 @Component({
   selector: 'app-orders',
   imports: [
-    CommonModule, 
-    MatIconModule, 
+    CommonModule,
+    FormsModule,
+    MatIconModule,
     MatDialogModule,
     MatPaginatorModule],
   templateUrl: './orders.component.html',
   styleUrl: './orders.component.scss'
 })
 export class OrdersComponent implements OnInit {
+  public selectedOrder: string = '0';
   allOrders = signal<Order[]>([]);
   loading = signal(false);
-
   totalRecords = signal(0);
   pageSize = signal(10);
   pageIndex = signal(0);
+  public errorMessage: string = '';
 
   constructor(
     private orderService: OrderApiService,
@@ -42,6 +45,23 @@ export class OrdersComponent implements OnInit {
     this.pageIndex.set(event.pageIndex);
 
     this.fetchOrders("", "", "", this.getApiPageIndex(), this.pageSize());
+  }
+
+  onOrderChange() {
+    this.orderService.SearchOrdered(this.selectedOrder).subscribe({
+      next: (response) => {
+        if (response.success && Array.isArray(response.data)) {
+          this.allOrders.set(response.data);
+          this.totalRecords.set(response.totalRecords);
+        } else {
+          this.showErrorFeedback(response.mensage);
+        }
+      },
+      error: (error) => {
+        this.errorMessage = error?.error?.message;
+        this.showErrorFeedback(this.errorMessage ?? 'Erro ao carregar pedidos');
+      }
+    });
   }
 
   fetchOrders(orderDate?: string,
@@ -69,8 +89,8 @@ export class OrdersComponent implements OnInit {
           }
         },
         error: (error) => {
-          const apiMessage = error?.error?.message;
-          this.showErrorFeedback(apiMessage ?? 'Erro ao carregar pedidos');
+          this.errorMessage = error?.error?.message;
+          this.showErrorFeedback(this.errorMessage ?? 'Erro ao carregar pedidos');
         }
       });
   }
@@ -102,8 +122,8 @@ export class OrdersComponent implements OnInit {
             this.fetchOrders("", "", "", this.getApiPageIndex(), this.pageSize(), false);
           },
           error: (error) => {
-            const apiMessage = error?.error?.message;
-            this.showErrorFeedback(apiMessage ?? 'Falha ao excluir o pedido. Tente novamente.');
+            this.errorMessage = error?.error?.message;
+            this.showErrorFeedback(this.errorMessage ?? 'Falha ao excluir o pedido. Tente novamente.');
           }
         });
       }

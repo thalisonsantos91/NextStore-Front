@@ -30,9 +30,7 @@ export class OrderApiService {
 
     let params = new HttpParams()
       .set('PageNumber', pageNumber.toString())
-      .set('PageSize', pageSize.toString())
-      .set('_t', new Date().getTime().toString());
-
+      .set('PageSize', pageSize.toString());
     if (orderDate) {
       params = params.set('OrderDate', orderDate);
     }
@@ -45,6 +43,16 @@ export class OrderApiService {
     
     return this.http.get<PagedResult<Order[]>>(
       `${this.apiUrl}/GetOrders`,
+      { params }
+    );
+  }
+
+  SearchOrdered(orderStatus: string): Observable<PagedResult<Order[]>> { 
+    let params = new HttpParams()
+      .set('orderStatus', orderStatus);  
+
+    return this.http.get<PagedResult<Order[]>>(
+      `${this.apiUrl}/SearchOrdered`,
       { params }
     );
   }

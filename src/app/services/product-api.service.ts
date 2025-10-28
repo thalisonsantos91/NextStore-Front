@@ -37,9 +37,8 @@ export class ProductApiService {
 
     let params = new HttpParams()
       .set('PageNumber', pageNumber.toString())
-      .set('PageSize', pageSize.toString())
-      .set('_t', new Date().getTime().toString());
-
+      .set('PageSize', pageSize.toString());
+      
     if (name) {
       params = params.set('Name', name);
     }

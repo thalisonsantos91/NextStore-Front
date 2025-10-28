@@ -4,5 +4,5 @@ export interface Order {
     customerName: string,
     items: string,
     totalValue: string,    
-    orderStatus: 'Pendente' | 'Processando' | 'Enviado' | 'Entregue' | 'Cancelado'
+    orderStatus: 'Criado' | 'Pendente' | 'Processando' | 'Enviado' | 'Entregue' | 'Cancelado'
 }

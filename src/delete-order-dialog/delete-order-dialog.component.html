@@ -6,7 +6,7 @@
         </button>
     </div>
     <mat-dialog-content class="delete-order-content">
-        <p>Tem certeza que deseja excluir o pedido "{{ data.order.id }}"?</p>
+        <p>Tem certeza que deseja excluir o pedido "{{ data.order.id.substring(0,8) }}"?</p>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
         <button mat-button mat-dialog-close>Cancelar</button>
