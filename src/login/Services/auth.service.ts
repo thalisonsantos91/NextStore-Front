@@ -10,11 +10,12 @@ import { Auth } from '../model/auth.model';
 
 export class AuthService {
 
-  private readonly apiUrl = 'http://localhost:8084/api/product';
+  private readonly apiUrl = 'http://localhost:8084/api/auth';
 
   constructor(private http: HttpClient) { }
 
   auth(auth: Auth): Observable<ApiResponse<Auth>> {
+    console.log(auth);
     return this.http.post<ApiResponse<Auth>>(
       `${this.apiUrl}/Login`,
       auth
