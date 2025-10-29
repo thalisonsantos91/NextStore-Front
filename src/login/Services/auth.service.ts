@@ -14,10 +14,10 @@ export class AuthService {
 
   constructor(private http: HttpClient) { }
 
-  auth(product: Auth): Observable<ApiResponse<Auth>> {
+  auth(auth: Auth): Observable<ApiResponse<Auth>> {
     return this.http.post<ApiResponse<Auth>>(
-      `${this.apiUrl}/CreateProduct`,
-      product
+      `${this.apiUrl}/Login`,
+      auth
     );
   }
 }
