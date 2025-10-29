@@ -7,11 +7,11 @@ import { DialogModule } from "@angular/cdk/dialog";
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { Product } from '../products/model/product.model';
+import { Product } from '../model/product.model';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
-import { Category } from '../app/enums/category.enum';
-import { CategoryLabels } from '../app/enums/category.labels';
+import { Category } from '../../app/enums/category.enum';
+import { CategoryLabels } from '../../app/enums/category.labels';
 import { CommonModule } from '@angular/common';
 
 @Component({

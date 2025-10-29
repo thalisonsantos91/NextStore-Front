@@ -8,7 +8,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { finalize, Subject } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
-import { DeleteOrderDialogComponent } from '../delete-order-dialog/delete-order-dialog.component';
+import { DeleteOrderDialogComponent } from './delete-order-dialog/delete-order-dialog.component';
 
 @Component({
   selector: 'app-orders',
