@@ -6,8 +6,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
 
-import { Product } from '../app/models/product.model';
-import { ProductApiService } from '../app/services/product-api.service';
+import { Product } from './model/product.model';
+import { ProductApiService } from './service/product-api.service';
 import { finalize, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 import { CategoryOptions } from '../app/enums/category.options';
 import { CategoryLabels } from '../app/enums/category.labels';
@@ -18,7 +18,7 @@ import { RegisterProductDialogComponent } from '../register-product-dialog/regis
 import { DeleteProductDialogComponent } from '../delete-product-dialog/delete-product-dialog.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
-import { SearchService } from '../app/services/search.service';
+import { SearchService } from './service/search.service';
 import { Subject } from 'rxjs';
 
 @Component({

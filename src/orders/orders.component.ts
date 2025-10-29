@@ -1,8 +1,8 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Order } from '../app/models/order.model';
+import { Order } from './model/order.model';
 import { CommonModule } from '@angular/common';
-import { OrderApiService } from '../app/services/order-api.service';
+import { OrderApiService } from './service/order-api.service';
 import { MatIconModule } from "@angular/material/icon";
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { finalize, Subject } from 'rxjs';

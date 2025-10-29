@@ -1,4 +1,4 @@
-import { Category } from "../enums/category.enum";
+import { Category } from "../../app/enums/category.enum";
 
 export interface Product  {
     id: string,

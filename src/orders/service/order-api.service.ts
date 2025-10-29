@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Order } from '../models/order.model';
-import { ApiResponse } from '../models/api-response.model';
-import { PagedResult } from '../models/api-response-pagedresult.model';
+import { Order } from '../model/order.model';
+import { ApiResponse } from '../../app/models/api-response.model';
+import { PagedResult } from '../../app/models/api-response-pagedresult.model';
 
 @Injectable({
   providedIn: 'root'

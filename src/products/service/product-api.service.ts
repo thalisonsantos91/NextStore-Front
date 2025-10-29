@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Product } from '../models/product.model';
-import { ApiResponse } from '../models/api-response.model';
-import { PagedResult } from '../models/api-response-pagedresult.model';
+import { Product } from '../model/product.model';
+import { ApiResponse } from '../../app/models/api-response.model';
+import { PagedResult } from '../../app/models/api-response-pagedresult.model';
 
 @Injectable({
   providedIn: 'root'
 })
+
 export class ProductApiService {
   private readonly apiUrl = 'http://localhost:8084/api/product';
 

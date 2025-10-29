@@ -1,7 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Product } from '../app/models/product.model';
-import { ProductApiService } from '../app/services/product-api.service';
+import { Product } from '../products/model/product.model';
+import { ProductApiService } from '../products/service/product-api.service';
 import { finalize } from 'rxjs/operators';
 import { Router } from '@angular/router';
 

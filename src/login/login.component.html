@@ -1,0 +1,26 @@
+<div class="login-page-background">
+    <div class="login-container">
+        <h2>Faça login ou crie uma conta</h2>
+        <br>
+        <form>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Email</label>
+                <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                <div id="emailHelp" class="form-text">Nunca compartilhe com outras pessoas seu email.</div>
+            </div>
+            <div class="mb-2">
+                <label for="exampleInputPassword1" class="form-label">Senha</label>
+                <input type="password" class="form-control" id="exampleInputPassword1">
+            </div>           
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                <label class="form-check-label" for="exampleCheck1">Lembre-me</label>
+            </div>
+             <br>
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-primary" (click)="login()">Entrar</button>
+                <button type="submit" class="btn btn-outline-primary" (click)="CreateAccount()">Criar conta</button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,10 +1,10 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink, RouterModule, Router } from '@angular/router';
-import { ProductApiService } from '../app/services/product-api.service';
-import { Product } from '../app/models/product.model';
+import { ProductApiService } from '../products/service/product-api.service';
+import { Product } from '../products/model/product.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { SearchService } from '../app/services/search.service';
+import { SearchService } from '../products/service/search.service';
 
 @Component({
   selector: 'app-topo',
