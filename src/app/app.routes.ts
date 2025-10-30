@@ -1,26 +1,17 @@
-import { RouterModule, Routes } from '@angular/router';
-import { NgModule } from '@angular/core';
-
+import { Routes } from '@angular/router';
 import { HomeComponent } from '../home/home.component';
 import { ProductsComponent } from '../products/products.component';
 import { OrdersComponent } from '../orders/orders.component';
 import { LoginComponent } from '../login/login.component';
+import { authGuard } from '../core/guards/auth.guard';
 
 export const routes: Routes = [
-    {path: '', component: HomeComponent},
-    {path: 'products', component: ProductsComponent},
-    {path: 'orders', component: OrdersComponent},
-    {path: 'login', component: LoginComponent},
-    { path: '**', redirectTo: '' } 
+  { path: 'login', component: LoginComponent },
+  { path: 'home', component: HomeComponent },
+  
+  { path: 'products', component: ProductsComponent, canActivate: [authGuard] },
+  { path: 'orders', component: OrdersComponent, canActivate: [authGuard] },
+
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: '**', redirectTo: '/home' }
 ];
-
-@NgModule({
-  imports: [
-    RouterModule.forRoot(routes, {
-      scrollPositionRestoration: 'top' 
-    })
-  ],
-  exports: [RouterModule]
-})
-export class AppRoutingModule { }
-

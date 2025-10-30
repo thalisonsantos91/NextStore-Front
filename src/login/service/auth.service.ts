@@ -15,7 +15,6 @@ export class AuthService {
   constructor(private http: HttpClient) { }
 
   auth(auth: Auth): Observable<ApiResponseToken<Auth>> {
-    console.log(auth);
     return this.http.post<ApiResponseToken<Auth>>(
       `${this.apiUrl}/Login`,
       auth
@@ -30,7 +29,7 @@ export class AuthService {
       map(res => res.data.accessToken) 
     );
   }
-  
+
   logout(): void {
     localStorage.removeItem('access_token');
     localStorage.removeItem('refresh_token');
