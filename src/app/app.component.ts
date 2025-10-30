@@ -1,6 +1,5 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterOutlet,  RouterLink } from '@angular/router';
 import { TopoComponent } from "../topo/topo.component";
 import { HomeComponent } from "../home/home.component";
 import { LoginComponent } from "../login/login.component";

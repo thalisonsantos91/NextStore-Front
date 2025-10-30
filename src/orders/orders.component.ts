@@ -77,7 +77,6 @@ export class OrdersComponent implements OnInit {
       .subscribe({
         next: (response) => {
           if (response.success && Array.isArray(response.data)) {
-            console.log(response.data);
             this.allOrders.set(response.data);
             this.totalRecords.set(response.totalRecords);
 
