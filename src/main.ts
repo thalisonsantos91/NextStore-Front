@@ -6,14 +6,9 @@ import { routes } from './app/app.routes';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
 import { LOCALE_ID } from '@angular/core';
+import { appConfig } from './app/app.config';
 
 // registra locale pt-BR
 registerLocaleData(localePt);
 
-bootstrapApplication(AppComponent, {
-  providers: [
-    provideRouter(routes),
-    provideHttpClient(),
-    { provide: LOCALE_ID, useValue: 'pt-BR' }
-  ]
-});
+bootstrapApplication(AppComponent, appConfig);

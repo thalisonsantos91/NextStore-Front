@@ -9,7 +9,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   // --- REFINAMENTO ---
   // Se a URL da requisição incluir o path de autenticação (ex: '/api/auth'),
   // não faça nada e apenas continue. Ajuste '/api/auth' para o path da sua API de login.
-  if (req.url.includes('/api/auth/Login')) {
+  if (req.url.includes('/api/auth')) {
     console.log('Requisição de login detectada, sem token adicionado.');
     return next(req);
   }
