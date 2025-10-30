@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { AuthService } from './service/auth.service';
+import {  Router } from '@angular/router';
 import { Auth } from './model/auth.model';
 import { FormsModule } from "@angular/forms";
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -16,10 +17,12 @@ export class LoginComponent {
 
   public auth: Auth = new Auth();
   public errorMessage: string = '';
+  
 
   constructor(
     private authService: AuthService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private router: Router,
   ) { }
 
   login() {
@@ -30,6 +33,8 @@ export class LoginComponent {
 
           localStorage.setItem('access_token', accessToken);
           localStorage.setItem('refresh_token', refreshToken);
+
+          this.router.navigate(['/home']);
 
         } else {
           this.showErrorFeedback(response.message ?? 'Erro ao efetuar login. Entre em contato com o suporte.');

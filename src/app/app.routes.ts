@@ -7,8 +7,8 @@ import { authGuard } from '../core/guards/auth.guard';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
-  { path: 'home', component: HomeComponent },
-  
+
+  { path: 'home', component: HomeComponent, canActivate: [authGuard] },  
   { path: 'products', component: ProductsComponent, canActivate: [authGuard] },
   { path: 'orders', component: OrdersComponent, canActivate: [authGuard] },
 
