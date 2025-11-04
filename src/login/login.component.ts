@@ -29,10 +29,11 @@ export class LoginComponent {
     this.authService.auth(this.auth).subscribe({
       next: (response) => {
         if (response.success && response.data) {
-          const { accessToken, refreshToken } = response.data;
+          const { accessToken, refreshToken, expiresAt } = response.data;
 
           localStorage.setItem('access_token', accessToken);
           localStorage.setItem('refresh_token', refreshToken);
+          localStorage.setItem('expires_at', expiresAt);
 
           this.router.navigate(['/home']);
 

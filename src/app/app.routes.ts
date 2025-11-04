@@ -5,23 +5,27 @@ import { OrdersComponent } from '../orders/orders.component';
 import { LoginComponent } from '../login/login.component';
 import { authGuard } from '../core/guards/auth.guard';
 import { MainlayoutComponent } from './mainlayout/mainlayout.component';
+import { initialDataResolver } from '../core/resolvers/initial-data.resolver';
 
 export const routes: Routes = [
-  // Rota de Login (sem layout)
   { path: 'login', component: LoginComponent },
-  
   {
     path: '',
     component: MainlayoutComponent, 
-    canActivate: [authGuard],
+    canActivate: [authGuard], 
     children: [
-      { path: 'home', component: HomeComponent },
+      { 
+        path: 'home', 
+        component: HomeComponent,       
+        resolve: { 
+          initialData: initialDataResolver 
+        }
+      },
       { path: 'products', component: ProductsComponent },
       { path: 'orders', component: OrdersComponent },
       { path: '', redirectTo: '/home', pathMatch: 'full' }
     ]
   },
-
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: '**', redirectTo: '/login' }
 ];
