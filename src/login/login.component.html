@@ -1,13 +1,13 @@
 <div class="login-page-background">
     <div class="login-container">
-        <h2>Faça login ou crie uma conta</h2>
+        <h4 class="text-center">Faça login ou crie uma conta</h4>
         <br>
         <form>
             <div class="mb-3">
                 <label for="exampleInputEmail1" class="form-label">Email</label>
                 <input [(ngModel)]="auth.email" name="email" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
             </div>
-            <div class="mb-2">
+            <div class="mb-3">
                 <label for="exampleInputPassword1" class="form-label">Senha</label>
                 <input [(ngModel)]="auth.password" name="password" type="password" class="form-control" id="exampleInputPassword1">
             </div>           
@@ -15,10 +15,9 @@
                 <input type="checkbox" class="form-check-input" id="exampleCheck1">
                 <label class="form-check-label" for="exampleCheck1">Lembre-me</label>
             </div>
-             <br>
-            <div class="d-flex justify-content-between">
+            <div class="d-flex justify-content-between mt-3">
+                <button type="submit" class="btn btn-primary" (click)="createAccount()">Criar conta</button>
                 <button type="submit" class="btn btn-primary" (click)="login()">Entrar</button>
-                <button type="submit" class="btn btn-outline-primary" (click)="CreateAccount()">Criar conta</button>
             </div>
         </form>
     </div>

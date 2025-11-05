@@ -6,9 +6,11 @@ import { LoginComponent } from '../login/login.component';
 import { authGuard } from '../core/guards/auth.guard';
 import { MainlayoutComponent } from './mainlayout/mainlayout.component';
 import { initialDataResolver } from '../core/resolvers/initial-data.resolver';
+import { CreateaccountComponent } from '../createaccount/createaccount.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
+  { path: 'createaccount', component: CreateaccountComponent },   
   {
     path: '',
     component: MainlayoutComponent, 
@@ -20,7 +22,7 @@ export const routes: Routes = [
         resolve: { 
           initialData: initialDataResolver 
         }
-      },
+      },       
       { path: 'products', component: ProductsComponent },
       { path: 'orders', component: OrdersComponent },
       { path: '', redirectTo: '/home', pathMatch: 'full' }

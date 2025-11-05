@@ -4,7 +4,6 @@ import {  Router } from '@angular/router';
 import { Auth } from './model/auth.model';
 import { FormsModule } from "@angular/forms";
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { error } from 'console';
 
 @Component({
   selector: 'app-login',
@@ -47,17 +46,8 @@ export class LoginComponent {
     });
   }
 
-  CreateAccount() {
-    throw new Error('Method not implemented.');
-  }
-
-  private showSuccessFeedback(message: string): void {
-    this.snackBar.open(message, 'Fechar', {
-      duration: 3000,
-      panelClass: ['snackbar-success'],
-      horizontalPosition: 'right',
-      verticalPosition: 'top'
-    });
+  createAccount() {
+    this.router.navigate(['/createaccount']);
   }
 
   private showErrorFeedback(message: string): void {
@@ -68,5 +58,4 @@ export class LoginComponent {
       verticalPosition: 'top'
     });
   }
-
 }

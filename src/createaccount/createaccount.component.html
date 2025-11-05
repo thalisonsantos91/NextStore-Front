@@ -1,0 +1,32 @@
+<div class="account-page-background">
+    <div class="account-container">
+        <h4 class="text-center">Crie sua conta</h4>        
+        <form>
+            <div class="mb-2"> 
+                <label for="exampleInputName" class="form-label">Nome</label>
+                <input [(ngModel)]="customer.name" name="name" type="name" class="form-control" id="exampleInputName"
+                    aria-describedby="nameHelp">
+            </div>
+            <div class="mb-2">
+                <label for="exampleInputEmail" class="form-label">Email</label>
+                <input [(ngModel)]="customer.email" name="email" type="email" class="form-control" id="exampleInputEmail"
+                    aria-describedby="emailHelp">
+            </div>
+            <div class="mb-1">
+                <label for="exampleInputPassword" class="form-label">Senha</label>
+                <input [(ngModel)]="customer.password" name="password" type="password" class="form-control"
+                    id="exampleInputPassword" autocomplete="new-password">
+            </div>
+            <div class="mb-1">
+                <label for="exampleInputAddress" class="form-label">Endereço de entrega</label>
+                <input [(ngModel)]="customer.address" name="address" type="address" class="form-control"
+                    id="exampleInputAddress">
+            </div>
+
+            <div class="d-flex justify-content-between mt-3">
+                <button type="submit" class="btn btn-danger" (click)="cancel()">Cancelar</button>
+                <button type="submit" class="btn btn-primary" (click)="createAccount()">Criar</button>
+            </div>
+        </form>
+    </div>
+</div>
