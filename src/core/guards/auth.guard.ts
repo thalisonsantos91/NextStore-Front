@@ -1,40 +1,39 @@
 import { inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { CanActivateFn, Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { AuthService } from '../../login/service/auth.service';
 
-export const authGuard: CanActivateFn = () => {
+export const authGuard: CanActivateFn = async () => {
   const router = inject(Router);
   const platformId = inject(PLATFORM_ID);
-  
+  const authService = inject(AuthService);
+
   if (!isPlatformBrowser(platformId)) {
     return true;
   }
 
   const redirectToLogin = () => {
-    localStorage.clear(); 
+    authService.logout();
     router.navigate(['/login']);
     return false;
-  }; 
+  };
 
+  const accessToken = localStorage.getItem('access_token');
   const refreshToken = localStorage.getItem('refresh_token');
-  const expiresAtString = localStorage.getItem('expires_at'); 
-
-  if (!refreshToken || !expiresAtString) {   
+  
+  if (!refreshToken) {
     return redirectToLogin();
   }
 
-  try {   
-    const expirationDate = new Date(expiresAtString);
-    const now = new Date(); 
+  try {
 
-    if (expirationDate < now) {
-      return redirectToLogin();
-    }
-  
+    await firstValueFrom(
+      authService.refreshToken(accessToken ?? '', refreshToken)
+    );
+
     return true;
-
   } catch (error) {
-    console.error("Erro ao processar a data de expiração:", error);
     return redirectToLogin();
   }
 };

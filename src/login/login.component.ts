@@ -32,8 +32,6 @@ export class LoginComponent {
 
           localStorage.setItem('access_token', accessToken);
           localStorage.setItem('refresh_token', refreshToken);
-          localStorage.setItem('expires_at', expiresAt);
-
           this.router.navigate(['/home']);
 
         } else {

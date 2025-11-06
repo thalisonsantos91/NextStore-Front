@@ -1,21 +1,36 @@
 <div class="account-page-background">
     <div class="account-container">
-        <h4 class="text-center">Crie sua conta</h4>        
+        <h4 class="text-center">Crie sua conta</h4>
         <form>
-            <div class="mb-2"> 
+            <div class="mb-2">
                 <label for="exampleInputName" class="form-label">Nome</label>
                 <input [(ngModel)]="customer.name" name="name" type="name" class="form-control" id="exampleInputName"
                     aria-describedby="nameHelp">
             </div>
             <div class="mb-2">
                 <label for="exampleInputEmail" class="form-label">Email</label>
-                <input [(ngModel)]="customer.email" name="email" type="email" class="form-control" id="exampleInputEmail"
-                    aria-describedby="emailHelp">
+                <input [(ngModel)]="customer.email" name="email" type="email" class="form-control"
+                    id="exampleInputEmail" aria-describedby="emailHelp">
             </div>
-            <div class="mb-1">
+            <div class="mb-3">
                 <label for="exampleInputPassword" class="form-label">Senha</label>
-                <input [(ngModel)]="customer.password" name="password" type="password" class="form-control"
-                    id="exampleInputPassword" autocomplete="new-password">
+
+                <div class="input-group">
+
+                    <input [(ngModel)]="customer.password" name="password" [type]="passwordInputType"
+                        class="form-control" id="exampleInputPassword" autocomplete="new-password"
+                        aria-describedby="passwordHelpBlock">
+
+                    <button class="btn btn-outline-secondary" type="button" id="button-addon-password"
+                        (click)="togglePasswordVisibility()">
+
+                        <i class="bi" [class.bi-eye]="!passwordVisible" [class.bi-eye-slash]="passwordVisible"></i>
+                    </button>
+                </div>
+
+                <div id="passwordHelpBlock" class="form-text" style="line-height: 1.2;">
+                    Mín. 8 caracteres, 1 maiúscula, 1 número, 1 especial.
+                </div>
             </div>
             <div class="mb-1">
                 <label for="exampleInputAddress" class="form-label">Endereço de entrega</label>

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { ApiResponseToken } from '../../app/models/api-response-token.model';
+import { ApiResponse } from '../../app/models/api-response.model';
 import { Customer } from '../model/customer.model';
 
 @Injectable({
@@ -10,7 +10,14 @@ import { Customer } from '../model/customer.model';
 
 export class CustomerService {
 
-  private readonly apiUrl = 'http://localhost:8084/api/auth';
+  private readonly apiUrl = 'http://localhost:8084/api/customer';
 
-  constructor(private http: HttpClient) { }  
+  constructor(private http: HttpClient) { }
+
+  createProduct(customer: Customer): Observable<ApiResponse<Customer>> {
+    return this.http.post<ApiResponse<Customer>>(
+      `${this.apiUrl}/CreateCustomer`,
+      customer
+    );
+  }
 }
