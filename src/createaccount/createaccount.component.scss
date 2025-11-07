@@ -1,15 +1,30 @@
 .account-container {
-  max-width: 25rem;  
+  max-width: 25rem;
   margin: 2rem auto;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   margin-top: 5rem;
   background-color: #d6dff1;
-  padding: 1.25rem; 
+  padding: 1.25rem;
   border: 3px solid #dee2e6;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 h4 {
-  color: #34495e; 
+  color: #34495e;
+}
+
+.toggle-password-icon {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 0;
+  color: #b7c9ef;;
+}
+
+.toggle-password-icon:hover {
+  opacity: 0.7;
 }
