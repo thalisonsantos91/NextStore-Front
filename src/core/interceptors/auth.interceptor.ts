@@ -29,7 +29,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       
       return authService.refreshToken(accessToken, refreshToken).pipe(
         switchMap((newAccess) => {
-          localStorage.setItem('access_token', newAccess);
+          localStorage.setItem('access_token', newAccess.accessToken);
+          localStorage.setItem('refresh_token', newAccess.refreshToken);
           const retried = req.clone({ setHeaders: { Authorization: `Bearer ${newAccess}` } });
           return next(retried);
         }),
