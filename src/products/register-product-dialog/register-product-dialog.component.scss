@@ -30,6 +30,40 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+  // Remove o círculo de fundo do botão de fechar
+  button[mat-icon-button] {
+    background: transparent !important;
+    
+    &::before {
+      display: none !important;
+    }
+    
+    .mdc-button__ripple,
+    .mat-mdc-button-persistent-ripple {
+      display: none !important;
+    }
+    
+    .mdc-button {
+      background: transparent !important;
+      
+      &::before {
+        display: none !important;
+      }
+    }
+    
+    &:hover {
+      background: rgba(0, 0, 0, 0.04) !important;
+      
+      .mdc-button {
+        background: rgba(0, 0, 0, 0.04) !important;
+      }
+    }
+
+    .mat-icon {
+      color: rgba(0, 0, 0, 0.54);
+    }
+  }
 }
 
 .register-product-content {
@@ -54,6 +88,15 @@ mat-dialog-actions {
   border-top: 1px solid var(--border-color);
   display: flex;
   justify-content: flex-end;
+
+  // Aumenta o arredondamento do botão primary
+  button[mat-flat-button][color="primary"] {
+    border-radius: 8px !important;
+    
+    .mdc-button {
+      border-radius: 8px !important;
+    }
+  }
 }
 
 @media (max-width: 768px) {

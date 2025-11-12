@@ -4,7 +4,10 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: #2C3E50;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url('/assets/background-login.jpg') no-repeat center center;
+  background-size: cover;
 }
 
 .login-logo {
@@ -17,11 +20,14 @@
   flex-direction: column;
   align-items: center;
   width: 23rem;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #FFFFFF;
-  padding: 1.5rem;
-  border-radius: 8px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  
+  background: #FFFFFF;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+   padding: 2rem; 
+  border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .login-container h4 {
