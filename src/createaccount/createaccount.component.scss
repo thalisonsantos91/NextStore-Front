@@ -1,17 +1,40 @@
-.account-container {
-  max-width: 25rem;
-  margin: 2rem auto;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  margin-top: 5rem;
-  background-color: #d6dff1;
-  padding: 1.25rem;
-  border: 3px solid #dee2e6;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+.account-page-background {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #2C3E50;
 }
 
-h4 {
-  color: #34495e;
+.account-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 23rem;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #FFFFFF;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+.card-title {
+  margin-bottom: 1.5rem;
+  color: #343A40;
+  font-weight: bold;
+}
+
+
+.account-container .form-label {
+  font-weight: bold;
+  color: #343A40;
+}
+
+.account-container form {
+  width: 100%;
 }
 
 .toggle-password-icon {
@@ -22,9 +45,14 @@ h4 {
   background: none;
   border: none;
   padding: 0;
-  color: #b7c9ef;;
+  color: #b7c9ef;
 }
 
 .toggle-password-icon:hover {
   opacity: 0.7;
+}
+
+.login-logo {
+  max-width: 15rem;
+  margin-bottom: 1rem;
 }
