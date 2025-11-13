@@ -1,9 +1,7 @@
 @use '@angular/material' as mat;
 
-// Importa os tokens e funções base do Material (necessário antes de definir temas)
 @include mat.core();
 
-// Definição da paleta primária personalizada
 $nexstore-primary-map: (
   50: #e5f5fb,
   100: #bfe6f6,
@@ -38,14 +36,37 @@ $nexstore-theme: mat.m2-define-light-theme((
   )
 ));
 
-// Aplica o tema globalmente
+.custom-dialog-container button.mat-mdc-icon-button,
+.custom-dialog-container button.mdc-icon-button {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.custom-dialog-container button.mat-mdc-icon-button::before,
+.custom-dialog-container button.mdc-icon-button::before,
+.custom-dialog-container button.mat-mdc-icon-button::after,
+.custom-dialog-container button.mdc-icon-button::after {
+  display: none !important;
+  content: none !important;
+}
+
+.custom-dialog-container .mdc-icon-button__ripple {
+  display: none !important;
+}
+
+.custom-dialog-container button.mat-mdc-icon-button:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important; 
+}
+
+::ng-deep .edit-product-header h2 {
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
 @include mat.all-component-themes($nexstore-theme);
 
-// ============================================
-// Estilos globais da aplicação
-// ============================================
-
-// Estilos de tipografia
 h5 {
   color: #999;
 }
@@ -90,8 +111,8 @@ h3 {
 }
 
 .cdk-overlay-backdrop {
-  background: rgba(0, 0, 0, 0.6); // Fundo preto com 60% de opacidade
-  backdrop-filter: blur(2px); // Efeito de desfoque (opcional, mas elegante)
+  background: rgba(0, 0, 0, 0.6); 
+  backdrop-filter: blur(2px); 
 }
 
 // Estilos de ícone

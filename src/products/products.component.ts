@@ -138,7 +138,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
       panelClass: 'custom-dialog-container',
       width: '850px',
       maxWidth: '95vw',
-      height: '600px',
+      height: '450px',
       maxHeight: '90vh',
       data: { product: { ...productToEdit } }
     });
@@ -203,7 +203,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
       panelClass: 'custom-dialog-container',
       width: '580px',
       maxWidth: '95vw',
-      height: '200px',
+      height: '215px',
       maxHeight: '90vh',
       data: {
         product: {

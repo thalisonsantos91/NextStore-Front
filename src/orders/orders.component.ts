@@ -104,7 +104,7 @@ export class OrdersComponent implements OnInit {
       panelClass: 'custom-dialog-container',
       width: '580px',
       maxWidth: '95vw',
-      height: '200px',
+      height: '215px',
       maxHeight: '90vh',
       data: {
         order: {
