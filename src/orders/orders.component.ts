@@ -9,6 +9,7 @@ import { finalize, Subject } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { DeleteOrderDialogComponent } from './delete-order-dialog/delete-order-dialog.component';
+import { VieworderDialogComponent } from './vieworder/view-order-dialog.component';
 
 @Component({
   selector: 'app-orders',
@@ -22,6 +23,7 @@ import { DeleteOrderDialogComponent } from './delete-order-dialog/delete-order-d
   styleUrl: './orders.component.scss'
 })
 export class OrdersComponent implements OnInit {
+
   public selectedOrder: string = '0';
   allOrders = signal<Order[]>([]);
   loading = signal(false);
@@ -78,6 +80,7 @@ export class OrdersComponent implements OnInit {
         next: (response) => {
           if (response.success && Array.isArray(response.data)) {
             this.allOrders.set(response.data);
+            console.log(this.allOrders());
             this.totalRecords.set(response.totalRecords);
 
             if (showFeedback)
@@ -104,7 +107,7 @@ export class OrdersComponent implements OnInit {
       panelClass: 'custom-dialog-container',
       width: '580px',
       maxWidth: '95vw',
-      height: '215px',
+      height: '190px',
       maxHeight: '90vh',
       data: {
         order: {
@@ -125,6 +128,19 @@ export class OrdersComponent implements OnInit {
             this.showErrorFeedback(this.errorMessage ?? 'Falha ao excluir o pedido. Tente novamente.');
           }
         });
+      }
+    });
+  }
+
+  viewOrderDetails(order: Order) {
+    const dialogRef = this.dialog.open(VieworderDialogComponent, {
+      panelClass: 'custom-dialog-container',
+      width: '850px',
+      maxWidth: '95vw',
+      height: '455px',
+      maxHeight: '90vh',
+      data: {
+        order: order
       }
     });
   }

@@ -1,8 +1,16 @@
+import { Items } from "./items.model";
+
+export interface CustomerModel {
+    name: string,
+    email: string,
+    address: string
+}
+
 export interface Order {
     id: string,
     orderDate: string,
-    customerName: string,
-    items: string,
+    customer: CustomerModel,
+    items: Items[],
     totalValue: string,    
     orderStatus: 'Criado' | 'Pendente' | 'Processando' | 'Enviado' | 'Entregue' | 'Cancelado'
 }

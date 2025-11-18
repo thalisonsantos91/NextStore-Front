@@ -1,0 +1,139 @@
+/* Container principal */
+.view-order-container {
+  display: flex;
+  flex-direction: column;
+  /* Você pode controlar a largura máxima ao abrir o dialog */
+  /* Ex: dialog.open(ViewOrderComponent, { width: '600px' }) */
+  width: 100%; 
+  max-height: 85vh; /* Evita que o modal ocupe a tela inteira */
+  overflow: hidden; /* Controla o overflow no container */
+}
+
+/* Cabecalho */
+.view-order-header {
+  flex-shrink: 0; /* Impede que o header encolha */
+  padding: 16px 24px;
+  border-bottom: 1px solid #e0e0e0; /* Borda suave */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.view-order-header h2 {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Área de Conteúdo Rolável */
+.view-order-content {
+  padding: 8px 24px; /* Padding vertical menor, horizontal maior */
+  overflow-y: auto; /* Permite rolagem SÓ nesta área */
+  flex-grow: 1; /* Faz o conteúdo ocupar o espaço disponível */
+}
+
+/* Estilo padrão das Seções (Cliente, Itens) */
+.content-section {
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+
+.content-section h6 {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.content-section p {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 6px 0;
+}
+
+.content-section p strong {
+  color: #111;
+  min-width: 80px; /* Alinha os valores */
+  display: inline-block;
+}
+
+/* Lista de Itens */
+.order-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Espaço entre os itens */
+}
+
+/* Item Individual (Layout Flex) */
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* Espaço entre imagem, info e preço */
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0; /* Linha sutil entre itens */
+}
+
+.order-item:last-child {
+  border-bottom: none; /* Remove a borda do último item */
+}
+
+.item-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #eee;
+  flex-shrink: 0; /* Impede que a imagem encolha */
+}
+
+/* Info (Nome, Qtd) */
+.item-info {
+  flex-grow: 1; /* Ocupa o espaço disponível no meio */
+  display: flex;
+  flex-direction: column;
+}
+
+.item-name {
+  font-weight: 500;
+  color: #222;
+  font-size: 0.9rem;
+}
+
+.item-quantity {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Preço (Unitário, Subtotal) */
+.item-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* Alinha preços à direita */
+  text-align: right;
+  min-width: 100px; /* Largura mínima para garantir o alinhamento */
+  flex-shrink: 0;
+}
+
+/* Rodapé com Total (Fixo) */
+.view-order-footer {
+  flex-shrink: 0; /* Impede que o footer encolha */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-top: 1px solid #e0e0e0; /* Borda superior */
+  width: 100%;
+  box-sizing: border-box; /* Garante que o padding não quebre o layout */
+  margin: 0 !important; /* Sobrescreve estilos do mat-dialog-actions */
+}
+
+.total-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.total-amount {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111;
+}

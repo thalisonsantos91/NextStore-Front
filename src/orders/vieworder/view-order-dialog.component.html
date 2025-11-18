@@ -1,0 +1,51 @@
+<div class="view-order-container">
+  
+  <div class="view-order-header">
+    <h2 mat-dialog-title>
+      Detalhes do Pedido #{{ data.order.id.substring(0,8) }}
+    </h2>
+    <button mat-icon-button mat-dialog-close aria-label="Fechar dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content class="view-order-content">
+    
+    <div class="content-section">
+      <h6>Informações do Cliente</h6>
+      <p><strong>Nome:</strong> {{ data.order.customer.name }}</p>
+      <p><strong>Email:</strong> {{ data.order.customer.email }}</p>
+      <p><strong>Endereço:</strong> {{ data.order.customer.address }}</p>
+    </div>
+
+    <div class="content-section">
+      <h6>Itens do Pedido</h6>
+      
+      <div class="order-item-list">
+        
+        <div class="order-item" *ngFor="let item of data.order.items">
+          
+          <img [src]="item.imageUrl" [alt]="item.ProductName" class="item-image">
+                     
+          <div class="item-info">
+            <span class="item-name">{{ item.ProductName }}</span>
+            <span class="item-quantity">Quantidade: {{ item.quantity }}</span>
+          </div>
+
+          <div class="item-price">
+            <span class="item-name">{{ item.unitPrice | currency:'BRL' }}</span>
+            <span class="item-quantity">{{ item.unitPrice | currency:'BRL' }} cada</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="view-order-footer" align="end">
+    <span class="total-label">Total</span>
+    <span class="total-amount">{{ data.order.totalValue| currency:'BRL' }}</span>
+  </mat-dialog-actions>
+
+</div>

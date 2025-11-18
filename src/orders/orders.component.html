@@ -36,14 +36,16 @@
         <ng-container *ngIf="allOrders().length > 0">
           <tr *ngFor="let order of allOrders()">
             <td>#{{ order.id.substring(0,8) }}</td>
-            <td>{{ order.customerName }}</td>
+            <td>{{ order.customer.name }}</td>
             <td>{{ order.items.length + " item(s)" }}</td>
             <td>{{ order.totalValue | currency:'BRL' }}</td>
             <td>{{ order.orderStatus }}</td>
             <td>{{ order.orderDate | date:'dd/MM/yyyy' }}</td>
             <td>
-              <button class="action-button btn-show" title="Ver detalhes do pedido">
+              <button class="action-button btn-show" title="Ver detalhes do pedido"
+              (click)="viewOrderDetails(order)">
                 <i class="fa-solid fa-eye"></i>
+                
               </button>
               <button class="action-button btn-delete" title="Excluir pedido"
                 (click)="deleteOrder(order.id)">
