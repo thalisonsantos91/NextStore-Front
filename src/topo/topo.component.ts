@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink, RouterModule, Router } from '@angular/router';
 import { ProductApiService } from '../products/service/product-api.service';
 import { Product } from '../products/model/product.model';
@@ -18,10 +18,11 @@ import { SearchService } from '../products/service/search.service';
   templateUrl: './topo.component.html',
   styleUrl: './topo.component.scss'
 })
-export class TopoComponent implements OnInit {
+export class TopoComponent {
   products = signal<Product[]>([]);
   nome: string = '';
   showDropdown = signal(false);
+  userRoles: string[] = [];
 
   constructor(
     private productApi: ProductApiService,
@@ -29,11 +30,6 @@ export class TopoComponent implements OnInit {
     private searchService: SearchService
   ) { }
 
-  ngOnInit(): void { }
-
-  // Esta função agora tem duas responsabilidades:
-  // 1. Buscar produtos para o dropdown (lógica local do topo)
-  // 2. Notificar outros componentes sobre o novo termo de busca (lógica global)
   onSearchChange(name: string) {
     // Atualiza o serviço para que outros componentes recebam o termo
     this.searchService.updateSearchTerm(name);
@@ -59,13 +55,7 @@ export class TopoComponent implements OnInit {
   selectProduct(productName: string) {
     this.nome = productName;
     this.showDropdown.set(false);
-
-    // Notifica o serviço com o termo final selecionado
     this.searchService.updateSearchTerm(this.nome);
-    
-    // Navega para a página de produtos
-    // A passagem de estado aqui se torna opcional, pois o ProductsComponent
-    // já estará ouvindo o SearchService.
     this.router.navigate(['/products']);
   }
 }

@@ -1,4 +1,11 @@
-<app-topo ></app-topo>
+@if (isAdmin) {
+    <app-topo></app-topo>
+}
+
+@if (isCustomer) {
+    <app-topo-customer></app-topo-customer>
+}
+
 <main>
-  <router-outlet></router-outlet>
+    <router-outlet></router-outlet>
 </main>

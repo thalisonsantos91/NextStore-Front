@@ -23,8 +23,8 @@ export const routes: Routes = [
           initialData: initialDataResolver 
         }
       },       
-      { path: 'products', component: ProductsComponent },
-      { path: 'orders', component: OrdersComponent },
+      { path: 'products', component: ProductsComponent, data: { roles: ['Admin'] } },
+      { path: 'orders', component: OrdersComponent, data: { roles: ['Admin'] } },
       { path: '', redirectTo: '/home', pathMatch: 'full' }
     ]
   },

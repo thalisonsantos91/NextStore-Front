@@ -1,0 +1,51 @@
+<div class="fixed-top">
+  <div class="menu">
+    <div class="container menu-container">
+
+      <!-- Logo -->
+      <div class="NexStore" routerLink="/">NexStore</div>
+
+      <!-- Navegação Principal -->
+      <ul class="nav">
+        <li class="nav-item">
+          <a class="nav-link" routerLinkActive="active" routerLink="/"></a>
+        </li>        
+      </ul>
+
+      <!-- Barra de Busca -->
+      <div class="search-container">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+
+        <!-- Input com evento -->
+        <input type="text" class="search-input" placeholder="Buscar produtos..." [(ngModel)]="nome"
+          (keyup)="onSearchChange(nome)" />
+
+        <!-- Dropdown de resultados -->
+        <ul class="search-dropdown" *ngIf="showDropdown()">
+          <li *ngFor="let p of products()" (click)="selectProduct(p.name)">
+            {{ p.name }}
+          </li>
+        </ul>
+      </div>
+      <div class="UserName">
+        <span>Olá, {{name}} </span>
+      </div>
+
+      <!-- Ações da Direita -->
+      <div class="header-actions">
+        <a class="action-icon" routerLink="/login">
+          <i class="fa-regular fa-user"></i>
+        </a>
+        
+        <a href="#" class="action-icon">
+          <span class="cart-badge">3</span>
+          <i class="fa fa-shopping-cart" style="font-size: 17px;"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
