@@ -1,0 +1,44 @@
+<div *ngIf="isOpen" class="side-cart-overlay" (click)="close()"></div>
+<div class="side-cart" [class.open]="isOpen" (click)="$event.stopPropagation()">
+    <div class="cart-header">
+        <h3>Carrinho de Compras</h3>
+        <h6>Revise os itens do seu carrinho</h6>
+    </div>
+
+    <div class="cart-body">
+        <p *ngIf="cartItems().length === 0" class="empty-msg">Carrinho vazio.</p>
+
+        <div *ngFor="let item of cartItems()" class="cart-item">
+
+            <div class="image-container">
+                <img [src]="item.image" [alt]="item.name" class="product-image" />
+            </div>
+
+            <div class="item-details">
+                <span class="product-name">{{ item.name }}</span>
+                <span class="product-price">{{ item.price | currency:'BRL' }}</span>
+            </div>
+
+            <div class="item-actions">
+                <div class="quantity-controls">
+                    <button class="qty-btn" (click)="decreaseQty(item)">−</button>
+
+                    <span class="qty-value">{{ item.quantity }}</span>
+
+                    <button class="qty-btn" (click)="increaseQty(item)">+</button>
+                </div>
+
+                <button class="remove-btn" (click)="removeItem(item)">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="cart-total">
+        <span class="label">Total:</span>
+        <span class="value">{{ totalPriceItems() | currency:'BRL' }}</span>
+    </div>
+    <div class="cart-footer">
+        <button class="checkout-btn">Finalizar Compra</button>
+    </div>
+</div>

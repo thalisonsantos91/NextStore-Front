@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, Signal, signal } from '@angular/core';
 import { RouterLink, RouterModule, Router } from '@angular/router';
 import { ProductApiService } from '../products/service/product-api.service';
 import { Product } from '../products/model/product.model';
@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SearchService } from '../products/service/search.service';
 import { AuthService } from '../login/service/auth.service';
+import { CartService } from '../products/service/cart.service';
 
 @Component({
   selector: 'app-topo-customer',
@@ -25,13 +26,20 @@ export class TopoCustomerComponent implements OnInit {
   showDropdown = signal(false);
   userRoles: string[] = [];
   name: string = '';
+  cartItems: any;
+  qtdItemsInCart: Signal<number>;
+  isCartOpen: boolean = false;
 
   constructor(
     private productApi: ProductApiService,
     private router: Router,
     private searchService: SearchService,
-    private authService: AuthService
-  ) { }
+    private authService: AuthService,
+    private cartService: CartService
+  ) {
+    this.cartItems = this.cartService.cartItems;
+    this.qtdItemsInCart = this.cartService.QtdItemsInCart;
+  }
 
   ngOnInit(): void {
     const userRoles = this.authService.getNameToken();
@@ -65,5 +73,9 @@ export class TopoCustomerComponent implements OnInit {
     this.showDropdown.set(false);
     this.searchService.updateSearchTerm(this.nome);
     this.router.navigate(['/products']);
+  }
+
+  openCart() {
+    this.cartService.open();
   }
 }

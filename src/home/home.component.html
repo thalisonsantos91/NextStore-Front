@@ -5,18 +5,17 @@
   </div>
   <div class="products py-3">
     <div class="products-grid">
-      <div class="product-item" *ngFor="let produto of products()">
+      <div class="product-item" *ngFor="let product of products()">
         <div class="card custom-card">
           <div class="card-img-wrapper">
-            <img class="card-img-top" [src]="produto.image" [alt]="produto.name" />
+            <img class="card-img-top" [src]="product.image" [alt]="product.name" />
           </div>
           <div class="card-body">
-            <h4 class="card-title">{{ produto.name }}</h4>
+            <h4 class="card-title">{{ product.name }}</h4>
             <div class="price-container">
-              <p class="preco">{{ produto.price | currency:'BRL' }}</p>
+              <p class="preco">{{ product.price | currency:'BRL' }}</p>
             </div>
-
-            <button type="button" class="btn btn-primary">Comprar</button>
+            <button type="button" class="btn btn-primary" (click)="addToCart(product)">Comprar</button>
           </div>
         </div>
       </div>

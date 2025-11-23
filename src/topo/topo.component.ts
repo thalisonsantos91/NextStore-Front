@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, Signal, signal } from '@angular/core';
 import { RouterLink, RouterModule, Router } from '@angular/router';
 import { ProductApiService } from '../products/service/product-api.service';
 import { Product } from '../products/model/product.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SearchService } from '../products/service/search.service';
+import { CartService } from '../products/service/cart.service';
 
 @Component({
   selector: 'app-topo',
@@ -21,20 +22,24 @@ import { SearchService } from '../products/service/search.service';
 export class TopoComponent {
   products = signal<Product[]>([]);
   nome: string = '';
+  cartItems: any;
+  qtdItemsInCart: Signal<number>;
   showDropdown = signal(false);
   userRoles: string[] = [];
 
   constructor(
     private productApi: ProductApiService,
     private router: Router,
-    private searchService: SearchService
-  ) { }
+    private searchService: SearchService,
+    private cartService: CartService
+  ) {
+    this.cartItems = this.cartService.cartItems;
+    this.qtdItemsInCart = this.cartService.QtdItemsInCart;
+  }
 
   onSearchChange(name: string) {
-    // Atualiza o serviço para que outros componentes recebam o termo
-    this.searchService.updateSearchTerm(name);
-
-    // Lógica para o dropdown do próprio TopoComponent
+    this.searchService.updateSearchTerm(name);   
+     
     if (!name || name.length < 2) {
       this.products.set([]);
       this.showDropdown.set(false);
@@ -57,5 +62,9 @@ export class TopoComponent {
     this.showDropdown.set(false);
     this.searchService.updateSearchTerm(this.nome);
     this.router.navigate(['/products']);
+  }
+
+  openCart() {
+    this.cartService.open();
   }
 }

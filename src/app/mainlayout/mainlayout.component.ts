@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { TopoComponent } from '../../topo/topo.component';
 import { TopoCustomerComponent } from '../../topo-customer/topo-customer.component';
 import { AuthService } from '../../login/service/auth.service';
+import { SideCartComponent } from '../../side-cart/side-cart.component';
 
 @Component({
   selector: 'app-mainlayout',
@@ -10,7 +11,8 @@ import { AuthService } from '../../login/service/auth.service';
   imports: [
     RouterOutlet,
     TopoComponent,
-    TopoCustomerComponent
+    TopoCustomerComponent,
+    SideCartComponent
 ],
   templateUrl: './mainlayout.component.html',
   styleUrls: ['./mainlayout.component.scss']

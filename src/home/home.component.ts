@@ -4,6 +4,7 @@ import { Product } from '../products/model/product.model';
 import { ProductApiService } from '../products/service/product-api.service';
 import { finalize } from 'rxjs/operators';
 import { Router } from '@angular/router';
+import { CartService } from '../products/service/cart.service';
 
 @Component({
   selector: 'app-home',
@@ -20,7 +21,8 @@ export class HomeComponent implements OnInit {
 
   constructor(
     private productService: ProductApiService,
-    private router: Router
+    private router: Router,
+    private cartService: CartService
   ) { }
 
   ngOnInit(): void {
@@ -50,8 +52,12 @@ export class HomeComponent implements OnInit {
 
   navigateToProducts(): void {
     this.router.navigate(['/products']).then(() => {
-      window.scrollTo(0, 0); // Rola a janela para a posição x:0, y:0
+      window.scrollTo(0, 0); 
     });
+  }
+
+  addToCart(product: Product) {
+    this.cartService.addToCart(product);
   }
 }
 

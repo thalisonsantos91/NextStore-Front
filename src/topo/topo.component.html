@@ -44,7 +44,7 @@
           <i class="fa-regular fa-user"></i>
         </a>
         
-        <a href="#" class="action-icon">
+        <a href="#" class="action-icon" (click)="openCart(); $event.preventDefault(); $event.stopPropagation()">
           <span class="cart-badge">3</span>
           <i class="fa fa-shopping-cart" style="font-size: 17px;"></i>
         </a>

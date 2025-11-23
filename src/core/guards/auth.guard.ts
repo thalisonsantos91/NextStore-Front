@@ -55,10 +55,6 @@ export const authGuard: CanActivateFn = async (route: ActivatedRouteSnapshot) =>
     }
 
     const allowedRoles = currentRoute.data?.['roles'] as string[] | undefined;
-
-    console.log('User Roles:', userRoles);
-    console.log(currentRoute.data?.['roles'] );
-
     // Se a rota exige role e o user não tem → bloqueia
     if (allowedRoles && !allowedRoles.some(r => userRoles.includes(r))) {
       router.navigate(['/home']);       
