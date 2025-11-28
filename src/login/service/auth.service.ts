@@ -4,6 +4,7 @@ import { Observable, map } from 'rxjs';
 import { Auth } from '../model/auth.model';
 import { ApiResponseToken } from '../../app/models/api-response-token.model';
 import { jwtDecode } from 'jwt-decode';
+import { ApiResponse } from '../../app/models/api-response.model';
 
 export interface TokenData {
   accessToken: string;
@@ -57,14 +58,5 @@ export class AuthService {
 
   isInRole(role: string): boolean {
     return this.getUserRoles().includes(role);
-  }
-
-  getNameToken(): string {
-    const token = localStorage.getItem('access_token');
-    if (!token) return '';
-
-    const decoded: any = jwtDecode(token);
-
-    return (decoded.name) || '';
   }
 }

@@ -38,7 +38,7 @@
         <span class="label">Total:</span>
         <span class="value">{{ totalPriceItems() | currency:'BRL' }}</span>
     </div>
-    <div class="cart-footer">
+    <div class="cart-footer" *ngIf="cartItems().length > 0">
         <button class="checkout-btn" (click)="FinalizeOrder(cartItems())">Finalizar Compra</button>
     </div>
 </div>

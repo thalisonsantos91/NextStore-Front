@@ -5,8 +5,8 @@ import { Product } from '../products/model/product.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SearchService } from '../products/service/search.service';
-import { AuthService } from '../login/service/auth.service';
 import { CartService } from '../products/service/cart.service';
+import { CustomerService } from '../customer/service/customer.service';
 
 @Component({
   selector: 'app-topo-customer',
@@ -34,7 +34,7 @@ export class TopoCustomerComponent implements OnInit {
     private productApi: ProductApiService,
     private router: Router,
     private searchService: SearchService,
-    private authService: AuthService,
+    private customerService: CustomerService,
     private cartService: CartService
   ) {
     this.cartItems = this.cartService.cartItems;
@@ -42,9 +42,18 @@ export class TopoCustomerComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const userRoles = this.authService.getNameToken();
-    const partname = userRoles.split(' ');
-    this.name = partname[0]
+
+    this.customerService.getCustomerByEmail().subscribe({
+      next: (response) => {
+        const nameFromApi = response.data ?? ''; 
+        const partname = nameFromApi.name.split(' ');
+        this.name = partname[0];
+      },
+      error: (error) => {
+        console.error('Erro ao obter nome:', error);
+      }
+    });
+
   }
 
   onSearchChange(name: string) {

@@ -1,4 +1,4 @@
-.register-product-container {
+.error-product-container {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -8,7 +8,7 @@
 }
 
 
-.register-product-header {
+.error-product-header {
     flex-shrink: 0;
     height: 48px;
     width: 100%;
@@ -34,7 +34,7 @@
     }
 }
 
-.register-product-content {
+.error-product-content {
     flex: 1;
     width: 100%;
     font-size: 1.5rem;
@@ -49,6 +49,6 @@
     text-align: center;
 }
 
-.sucess{
+.error{
     background-color: white;
 }

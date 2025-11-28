@@ -4,15 +4,15 @@ import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
 
 @Component({
-  selector: 'app-register-customer-dialog',
+  selector: 'app-order-error-dialog',
   standalone: true,
   imports: [
     MatDialogModule, 
     MatButtonModule, 
     MatIconModule],
-  templateUrl: './register-customer-dialog.component.html',
-  styleUrl: './register-customer-dialog.component.scss'
+  templateUrl: './order-error-dialog.component.html',
+  styleUrl: './order-error-dialog.component.scss'
 })
-export class RegisterCustomerDialogComponent {
+export class OrderErrorDialogComponent {
 
 }

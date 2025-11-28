@@ -3,14 +3,15 @@ import { CartService } from '../products/service/cart.service';
 import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { Product } from '../products/model/product.model';
-import { Order } from '../orders/model/order.model';
 import { Items } from '../orders/model/items.model';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Customer } from '../customer/model/customer.model';
 import { OrderApiService } from '../orders/service/order-api.service';
 import { CustomerService } from '../customer/service/customer.service';
 import { MatDialog } from '@angular/material/dialog';
-import { RegisterCustomerDialogComponent } from '../customer/register-customer-dialog/register-customer-dialog.component';
+import { OrderSideCart } from './model/OrderSideCart.model';
+import { SucessOrderDialogComponent } from './sucess-order-dialog/sucess-order-dialog.component';
+import { OrderErrorDialogComponent } from './order-error-dialog/order-error-dialog.component';
 
 @Component({
   selector: 'app-side-cart',
@@ -63,7 +64,7 @@ export class SideCartComponent implements OnInit {
   close() {
     setTimeout(() => {
       this.cartService.close();
-    }, 1000);
+    }, 500);
   }
 
   FinalizeOrder(cartItems: Product[]) {
@@ -81,13 +82,9 @@ export class SideCartComponent implements OnInit {
           imageUrl: item.image
         }));
 
-        const newOrder: Order = {
-          id: '',
-          orderDate: new Date().toISOString(),
-          customer: this.customer,
-          items: newItems,
-          totalValue: this.totalPriceItems().toString(),
-          orderStatus: "Criado"
+        const newOrder: OrderSideCart = {
+          customerId: this.customer.id,
+          items: newItems
         };
 
         this.addOrder(newOrder);
@@ -98,33 +95,53 @@ export class SideCartComponent implements OnInit {
     });
   }
 
-  addOrder(newOrder: Order) {
+  addOrder(OrderSideCart: OrderSideCart) {
 
     this.cartService.close();
 
-    const dialogRef = this.dialog.open(RegisterCustomerDialogComponent, {
-      panelClass: 'custom-dialog-container',
-      width: '580px',
-      maxWidth: '95vw',
-      height: '220px',
-      maxHeight: '90vh',
-      data: { order: { ...newOrder } }
-    });
-
-    this.orderService.createOrder(newOrder).subscribe({
+    this.orderService.createOrderSideCart(OrderSideCart).subscribe({
       next: (response) => {
 
-        this.clearCart(newOrder);
+        if (response.success) {
+          this.sucessDialog();
 
+          this.clearCart(OrderSideCart);
+          return;
+        } else {
+          this.clearCart(OrderSideCart);
+          this.errorDialog();
+          this.showErrorFeedback('Falha ao processar o pedido. Por favor, tente novamente ou revise seu pedido.');
+        }
       },
       error: (error) => {
-        this.showErrorFeedback('Falha ao processar o pedido. Por favor, tente novamente.');
+        this.errorDialog();
+        this.showErrorFeedback('Falha ao processar o pedido. Por favor, tente novamente ou revise seu pedido.');
       }
     });
   }
 
-  clearCart(newOrder: Order) {
-    newOrder.items.forEach(item => {
+  private sucessDialog() {
+    return this.dialog.open(SucessOrderDialogComponent, {
+      panelClass: 'custom-dialog-container',
+      width: '580px',
+      maxWidth: '95vw',
+      height: '220px',
+      maxHeight: '90vh'
+    });
+  }
+
+  private errorDialog() {
+    return this.dialog.open(OrderErrorDialogComponent, {
+      panelClass: 'custom-dialog-container',
+      width: '580px',
+      maxWidth: '95vw',
+      height: '220px',
+      maxHeight: '90vh'
+    });
+  }
+
+  clearCart(OrderSideCart: OrderSideCart) {
+    OrderSideCart.items.forEach(item => {
       this.cartService.removeFromCart(item.productId);
     });
   }

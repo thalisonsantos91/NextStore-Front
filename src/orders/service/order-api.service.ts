@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { Order } from '../model/order.model';
 import { ApiResponse } from '../../app/models/api-response.model';
 import { PagedResult } from '../../app/models/api-response-pagedresult.model';
+import { OrderSideCart } from '../../side-cart/model/OrderSideCart.model';
 
 @Injectable({
   providedIn: 'root'
@@ -59,6 +60,13 @@ export class OrderApiService {
 
   createOrder(Order: Order): Observable<ApiResponse<Order>> {
     return this.http.post<ApiResponse<Order>>(
+      `${this.apiUrl}/CreateOrder`,
+      Order
+    );
+  }
+
+    createOrderSideCart(Order: OrderSideCart): Observable<ApiResponse<OrderSideCart>> {
+    return this.http.post<ApiResponse<OrderSideCart>>(
       `${this.apiUrl}/CreateOrder`,
       Order
     );
