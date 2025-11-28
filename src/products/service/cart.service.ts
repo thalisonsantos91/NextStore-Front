@@ -1,11 +1,13 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { Product } from '../model/product.model';
 import { BehaviorSubject } from 'rxjs';
+import { Order } from '../../orders/model/order.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CartService {
+
   private cartItemsSignal = signal<Product[]>([]);
 
   readonly cartItems = this.cartItemsSignal.asReadonly();

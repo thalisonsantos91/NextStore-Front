@@ -9,6 +9,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Customer } from '../customer/model/customer.model';
 import { OrderApiService } from '../orders/service/order-api.service';
 import { CustomerService } from '../customer/service/customer.service';
+import { MatDialog } from '@angular/material/dialog';
+import { RegisterCustomerDialogComponent } from '../customer/register-customer-dialog/register-customer-dialog.component';
 
 @Component({
   selector: 'app-side-cart',
@@ -27,7 +29,8 @@ export class SideCartComponent implements OnInit {
 
   constructor(
     private cartService: CartService,
-    private orderService: OrderApiService,       
+    private orderService: OrderApiService,
+    private dialog: MatDialog,
     private customerService: CustomerService,
     private snackBar: MatSnackBar
   ) {
@@ -87,12 +90,42 @@ export class SideCartComponent implements OnInit {
           orderStatus: "Criado"
         };
 
-        console.log(newOrder);
-        this.orderService.createOrder(newOrder);
+        this.addOrder(newOrder);
       },
       error: (error) => {
         this.showErrorFeedback(`Falha ao carregar o cliente ${this.customer.name}`);
       }
+    });
+  }
+
+  addOrder(newOrder: Order) {
+
+    this.cartService.close();
+
+    const dialogRef = this.dialog.open(RegisterCustomerDialogComponent, {
+      panelClass: 'custom-dialog-container',
+      width: '580px',
+      maxWidth: '95vw',
+      height: '220px',
+      maxHeight: '90vh',
+      data: { order: { ...newOrder } }
+    });
+
+    this.orderService.createOrder(newOrder).subscribe({
+      next: (response) => {
+
+        this.clearCart(newOrder);
+
+      },
+      error: (error) => {
+        this.showErrorFeedback('Falha ao processar o pedido. Por favor, tente novamente.');
+      }
+    });
+  }
+
+  clearCart(newOrder: Order) {
+    newOrder.items.forEach(item => {
+      this.cartService.removeFromCart(item.productId);
     });
   }
 
