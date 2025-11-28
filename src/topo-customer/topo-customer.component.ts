@@ -7,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { SearchService } from '../products/service/search.service';
 import { CartService } from '../products/service/cart.service';
 import { CustomerService } from '../customer/service/customer.service';
+import { AuthService } from '../login/service/auth.service';
 
 @Component({
   selector: 'app-topo-customer',
@@ -21,6 +22,7 @@ import { CustomerService } from '../customer/service/customer.service';
   styleUrl: './topo-customer.component.scss'
 })
 export class TopoCustomerComponent implements OnInit {
+
   products = signal<Product[]>([]);
   nome: string = '';
   showDropdown = signal(false);
@@ -35,7 +37,8 @@ export class TopoCustomerComponent implements OnInit {
     private router: Router,
     private searchService: SearchService,
     private customerService: CustomerService,
-    private cartService: CartService
+    private cartService: CartService,
+    private authService: AuthService
   ) {
     this.cartItems = this.cartService.cartItems;
     this.qtdItemsInCart = this.cartService.QtdItemsInCart;
@@ -45,7 +48,7 @@ export class TopoCustomerComponent implements OnInit {
 
     this.customerService.getCustomerByEmail().subscribe({
       next: (response) => {
-        const nameFromApi = response.data ?? ''; 
+        const nameFromApi = response.data ?? '';
         const partname = nameFromApi.name.split(' ');
         this.name = partname[0];
       },
@@ -75,6 +78,15 @@ export class TopoCustomerComponent implements OnInit {
         console.error('Erro ao buscar produtos para dropdown:', err);
       }
     });
+  }
+
+  SearchCustomerOrders() {
+    this.router.navigate(['/orders']);
+  }
+
+  logout() {
+    this.authService.logout();
+    this.router.navigate(['/login']);
   }
 
   selectProduct(productName: string) {

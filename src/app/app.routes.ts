@@ -24,7 +24,7 @@ export const routes: Routes = [
         }
       },       
       { path: 'products', component: ProductsComponent, data: { roles: ['Admin'] } },
-      { path: 'orders', component: OrdersComponent, data: { roles: ['Admin'] } },
+      { path: 'orders', component: OrdersComponent, data: { roles: ['Admin', 'Customer'] } },
       { path: '', redirectTo: '/home', pathMatch: 'full' }
     ]
   },

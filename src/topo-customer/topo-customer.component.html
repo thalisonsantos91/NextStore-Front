@@ -8,7 +8,7 @@
       <!-- Navegação Principal -->
       <ul class="nav">
         <li class="nav-item">
-          <a class="nav-link" routerLinkActive="active" routerLink="/"></a>
+          <a class="nav-link" routerLinkActive="active" routerLink="/">Home</a>
         </li>
       </ul>
 
@@ -31,20 +31,45 @@
           </li>
         </ul>
       </div>
-      <div class="UserName">
-        <span>Olá, {{name}} </span>
-      </div>
-      <div class="UserName">
-        <span>Olá, {{name}} </span>
-      </div>
 
       <!-- Ações da Direita -->
-      <div class="header-actions">
-        <a class="action-icon" routerLink="/login">
-          <i class="fa-regular fa-user"></i>
-        </a>
+      <div class="search-container">
+      </div>
 
-        <a href="#" class="action-icon" (click)="openCart(); $event.preventDefault(); $event.stopPropagation()">
+      <div class="header-actions">
+        <ng-container *ngIf="name; else guestTemplate">
+          <div class="user-dropdown-container">
+            <div class="user-trigger">
+              <div class="user-info">
+                <span class="welcome-text">Olá,</span>
+                <span class="user-name">{{name}}</span>
+              </div>
+              <i class="fa fa-chevron-down arrow-icon"></i>
+            </div>
+            <div class="dropdown-menu">
+              <a class="dropdown-item" (click)="SearchCustomerOrders()">
+                <i class="fa fa-box"></i> <span>Meus pedidos</span>
+              </a>
+              <a class="dropdown-item" routerLink="/profile">
+                <i class="fa fa-user-cog"></i>
+                <span>Minha Conta</span>
+              </a>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item danger" (click)="logout()">
+                <i class="fa fa-sign-out-alt"></i>
+                <span>Sair</span>
+              </a>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #guestTemplate>
+          <a class="action-icon" routerLink="/login">
+            <i class="fa-regular fa-user"></i>
+            <span>Entrar</span> </a>
+        </ng-template>
+
+        <a href="#" class="action-icon cart-icon-wrapper" (click)="openCart(); $event.preventDefault();">
           <span class="cart-badge">{{qtdItemsInCart()}}</span>
           <i class="fa fa-shopping-cart" style="font-size: 17px;"></i>
         </a>
