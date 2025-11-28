@@ -25,10 +25,10 @@
         
         <div class="order-item" *ngFor="let item of data.order.items">
           
-          <img [src]="item.imageUrl" [alt]="item.ProductName" class="item-image">
+          <img [src]="item.imageUrl" [alt]="item.productName" class="item-image">
                      
           <div class="item-info">
-            <span class="item-name">{{ item.ProductName }}</span>
+            <span class="item-name">{{ item.productName }}</span>
             <span class="item-quantity">Quantidade: {{ item.quantity }}</span>
           </div>
 

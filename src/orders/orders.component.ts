@@ -145,6 +145,18 @@ export class OrdersComponent implements OnInit {
     });
   }
 
+  addOrder(order: Order): void {
+    this.orderService.createOrder(order).subscribe({
+          next: (response) => {
+            this.showSuccessFeedback(response.message ?? 'Pedido feito com sucesso!');
+          },
+          error: (error) => {
+            this.errorMessage  = error?.error?.message;
+            this.showErrorFeedback(this.errorMessage  ?? 'Falha ao finalizar o pedido.');
+          }
+        });
+  }
+
   private showSuccessFeedback(message: string): void {
     this.snackBar.open(message, 'Fechar', {
       duration: 3000,
@@ -162,5 +174,4 @@ export class OrdersComponent implements OnInit {
       verticalPosition: 'top'
     });
   }
-
 }

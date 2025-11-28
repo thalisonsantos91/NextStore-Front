@@ -1,7 +1,7 @@
 export interface Items{
     productId: string,
-    ProductName: string,
+    productName: string,
     quantity: number,
     unitPrice: string,
-    imageUrl: string[]
+    imageUrl: string
 }

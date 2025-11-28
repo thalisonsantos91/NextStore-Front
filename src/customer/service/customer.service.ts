@@ -20,4 +20,10 @@ export class CustomerService {
       customer
     );
   }
+
+  getCustomerByEmail(): Observable<ApiResponse<Customer>> {
+    return this.http.get<ApiResponse<Customer>>(
+      `${this.apiUrl}/GetCustomerByEmail`      
+    );
+  }
 }
