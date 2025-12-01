@@ -26,4 +26,11 @@ export class CustomerService {
       `${this.apiUrl}/GetCustomerByEmail`      
     );
   }
+
+  updateCustomer(customer: Customer): Observable<ApiResponse<Customer>> {
+    return this.http.put<ApiResponse<Customer>>(
+      `${this.apiUrl}/UpdateCustomer/${customer.id}`,
+      customer
+    );
+  }
 }

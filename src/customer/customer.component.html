@@ -1,1 +1,62 @@
-<p>customer works!</p>
+<div class="page-container">
+  
+  <mat-card class="profile-card">
+    @if (loading()) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+
+    <mat-card-header>
+      <div mat-card-avatar class="avatar-placeholder">
+        <mat-icon>person</mat-icon>
+      </div>
+      <mat-card-title>Meu Perfil</mat-card-title>
+      <mat-card-subtitle>Gerencie suas informações pessoais</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-grid">
+        
+        <!-- Nome -->
+        <mat-form-field appearance="outline" class="col-full">
+          <mat-label>Nome Completo</mat-label>
+          <mat-icon matPrefix>badge</mat-icon>
+          <input matInput formControlName="name" placeholder="Ex: João Silva">
+          <mat-error *ngIf="form.get('name')?.hasError('required')">
+            Nome é obrigatório
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="col-full">
+          <mat-label>E-mail</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input matInput formControlName="email" readonly>
+          <mat-hint>O e-mail não pode ser alterado.</mat-hint>
+        </mat-form-field>
+
+        <!-- Endereço -->
+        <mat-form-field appearance="outline" class="col-full">
+          <mat-label>Endereço</mat-label>
+          <mat-icon matPrefix>location_on</mat-icon>
+          <input matInput formControlName="address" placeholder="Ex: Rua das Flores, 123">
+        </mat-form-field>
+
+        <!-- Senha -->
+        <mat-form-field appearance="outline" class="col-full">
+          <mat-label>Nova Senha</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput type="password" formControlName="password" placeholder="Deixe em branco para manter a atual">
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-raised-button color="primary" type="submit" 
+                  [disabled]="form.invalid || loading()" class="save-btn">
+            <!-- Texto muda se estiver carregando -->
+            @if (loading()) { Salvando... } @else { Salvar Alterações }
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
