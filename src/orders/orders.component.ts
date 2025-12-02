@@ -5,11 +5,13 @@ import { CommonModule } from '@angular/common';
 import { OrderApiService } from './service/order-api.service';
 import { MatIconModule } from "@angular/material/icon";
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { finalize, Subject } from 'rxjs';
+import { finalize } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { DeleteOrderDialogComponent } from './delete-order-dialog/delete-order-dialog.component';
 import { VieworderDialogComponent } from './vieworder/view-order-dialog.component';
+import { CustomerService } from '../customer/service/customer.service';
+import { Customer } from '../customer/model/customer.model';
 
 @Component({
   selector: 'app-orders',
@@ -31,15 +33,18 @@ export class OrdersComponent implements OnInit {
   pageSize = signal(10);
   pageIndex = signal(0);
   public errorMessage: string = '';
+  public customerLogin: Customer = new Customer;
 
   constructor(
     private orderService: OrderApiService,
     private snackBar: MatSnackBar,
     private dialog: MatDialog,
+    private customerService: CustomerService
   ) { }
 
   ngOnInit(): void {
     this.fetchOrders("", "", "", 0, this.pageSize());
+    this.getCustomer();
   }
 
   handlePageEvent(event: PageEvent) {
@@ -66,6 +71,18 @@ export class OrdersComponent implements OnInit {
     });
   }
 
+  getCustomer() {
+    this.customerService.getCustomerByEmail().subscribe({
+      next: (response) => {
+        this.customerLogin = response.data ?? '';
+        console.log('Usuário Logado é:', this.customerLogin.name);
+      },
+      error: (error) => {
+        console.error('Erro ao obter nome:', error);
+      }
+    });
+  }
+
   fetchOrders(orderDate?: string,
     totalValue?: string,
     orderStatus?: string,
@@ -79,8 +96,17 @@ export class OrdersComponent implements OnInit {
       .subscribe({
         next: (response) => {
           if (response.success && Array.isArray(response.data)) {
-            this.allOrders.set(response.data);
-            console.log(this.allOrders());
+
+            const orders = response.data;
+            const isAdmin = this.customerLogin.role === 1;
+
+            if (isAdmin) {
+              this.allOrders.set(orders);
+            } else {              
+              const myOrders = orders.filter(x => x.customer.email === this.customerLogin.email);
+              this.allOrders.set(myOrders);
+            }
+
             this.totalRecords.set(response.totalRecords);
 
             if (showFeedback)
@@ -147,14 +173,14 @@ export class OrdersComponent implements OnInit {
 
   addOrder(order: Order): void {
     this.orderService.createOrder(order).subscribe({
-          next: (response) => {
-            this.showSuccessFeedback(response.message ?? 'Pedido feito com sucesso!');
-          },
-          error: (error) => {
-            this.errorMessage  = error?.error?.message;
-            this.showErrorFeedback(this.errorMessage  ?? 'Falha ao finalizar o pedido.');
-          }
-        });
+      next: (response) => {
+        this.showSuccessFeedback(response.message ?? 'Pedido feito com sucesso!');
+      },
+      error: (error) => {
+        this.errorMessage = error?.error?.message;
+        this.showErrorFeedback(this.errorMessage ?? 'Falha ao finalizar o pedido.');
+      }
+    });
   }
 
   private showSuccessFeedback(message: string): void {

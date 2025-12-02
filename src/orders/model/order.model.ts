@@ -3,7 +3,8 @@ import { Items } from "./items.model";
 export interface CustomerModel {
     name: string,
     email: string,
-    address: string
+    address: string,
+    role: number
 }
 
 export interface Order {

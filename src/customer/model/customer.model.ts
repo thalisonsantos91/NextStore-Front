@@ -4,4 +4,5 @@ export class Customer {
     email: string = '';
     password: string = '';
     address: string = '';
+    role: number = 0
 }
