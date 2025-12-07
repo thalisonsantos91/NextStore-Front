@@ -1,10 +1,10 @@
-import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { isPlatformBrowser } from '@angular/common';
 import { Observable, map } from 'rxjs';
 import { Auth } from '../model/auth.model';
 import { ApiResponseToken } from '../../app/models/api-response-token.model';
 import { jwtDecode } from 'jwt-decode';
-import { ApiResponse } from '../../app/models/api-response.model';
 
 export interface TokenData {
   accessToken: string;
@@ -21,7 +21,10 @@ export class AuthService {
 
   private readonly apiUrl = 'http://localhost:8084/api/auth';
 
-  constructor(private http: HttpClient) { }
+  constructor(
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) { }
 
   auth(auth: Auth): Observable<ApiResponseToken<Auth>> {
     return this.http.post<ApiResponseToken<Auth>>(
@@ -41,19 +44,30 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem('access_token');
-    localStorage.removeItem('refresh_token');
+    // 4. Proteja o logout também
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem('access_token');
+      localStorage.removeItem('refresh_token');
+    }
   }
 
   getUserRoles(): string[] {
+
+    if (!isPlatformBrowser(this.platformId)) {
+      return [];
+    }
+
     const token = localStorage.getItem('access_token');
     if (!token) return [];
 
-    const decoded: any = jwtDecode(token);
-
-    return Array.isArray(decoded.roles)
-      ? decoded.roles
-      : [decoded.roles];
+    try {
+      const decoded: any = jwtDecode(token);
+      return Array.isArray(decoded.roles)
+        ? decoded.roles
+        : [decoded.roles];
+    } catch (error) {
+      return [];
+    }
   }
 
   isInRole(role: string): boolean {
