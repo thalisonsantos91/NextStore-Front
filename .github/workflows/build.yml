@@ -2,9 +2,9 @@ name: Build & Publish Frontend
 
 on:
   pull_request:
-    branches: ["develop", "master"]
+    branches: ["develop", "main"]
   push:
-    branches: ["develop", "master"]
+    branches: ["develop", "main"]
   workflow_dispatch:
 
 env:
