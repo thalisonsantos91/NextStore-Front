@@ -1,33 +1,72 @@
-# This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
-
-name: Node.js CI
+name: Build & Publish Frontend
 
 on:
-  push:
-    branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
+    branches: ["develop", "master"]
+  push:
+    branches: ["develop", "master"]
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: thalisonsantos/front-template
+  NODE_VERSION: '24.x'
 
 jobs:
-  build:
-
+  check-quality:
+    name: Validate Code (Node.js)
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: [24.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: '**/package-lock.json'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Build
+        run: npm run build
+
+
+  docker-push:
+    name: Docker Build & Push
+    needs: check-quality
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v4
-      with:
-        node-version: ${{ matrix.node-version }}
-        cache: 'npm'
-        cache-dependency-path: package-lock.json
-    - run: npm ci
-    
-    - name: Build
-      run: npm run build   
+      - uses: actions/checkout@v4
+
+      - name: Calculate Version
+        id: versioning
+        run: |
+          OFFSET=3
+          VERSION=$(( ${{ github.run_number }} + $OFFSET ))
+          echo "IMAGE_VERSION=$VERSION" >> $GITHUB_ENV
+          echo "Versão definida: $VERSION"
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and Push
+        uses: docker/build-push-action@v6
+        with:
+          context: .               # raiz do repo
+          file: ./Dockerfile       # arquivo do frontend
+          push: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          tags: |
+            ${{ env.IMAGE_NAME }}:v${{ env.IMAGE_VERSION }}
+            ${{ env.IMAGE_NAME }}:latest
