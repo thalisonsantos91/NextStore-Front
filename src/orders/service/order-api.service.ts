@@ -5,12 +5,13 @@ import { Order } from '../model/order.model';
 import { ApiResponse } from '../../app/models/api-response.model';
 import { PagedResult } from '../../app/models/api-response-pagedresult.model';
 import { OrderSideCart } from '../../side-cart/model/OrderSideCart.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OrderApiService {
-  private readonly apiUrl = 'http://localhost:8084/api/order';
+  private readonly apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 
@@ -43,7 +44,7 @@ export class OrderApiService {
     }
     
     return this.http.get<PagedResult<Order[]>>(
-      `${this.apiUrl}/GetOrders`,
+      `${this.apiUrl}/order/GetOrders`,
       { params }
     );
   }
@@ -53,42 +54,42 @@ export class OrderApiService {
       .set('orderStatus', orderStatus);  
 
     return this.http.get<PagedResult<Order[]>>(
-      `${this.apiUrl}/SearchOrdered`,
+      `${this.apiUrl}/order/SearchOrdered`,
       { params }
     );
   }
 
   createOrder(Order: Order): Observable<ApiResponse<Order>> {
     return this.http.post<ApiResponse<Order>>(
-      `${this.apiUrl}/CreateOrder`,
+      `${this.apiUrl}/order/CreateOrder`,
       Order
     );
   }
 
     createOrderSideCart(Order: OrderSideCart): Observable<ApiResponse<OrderSideCart>> {
     return this.http.post<ApiResponse<OrderSideCart>>(
-      `${this.apiUrl}/CreateOrder`,
+      `${this.apiUrl}/order/CreateOrder`,
       Order
     );
   }
 
   updateOrder(Order: Order): Observable<ApiResponse<Order>> {
     return this.http.put<ApiResponse<Order>>(
-      `${this.apiUrl}/UpdateOrder/${Order.id}`,
+      `${this.apiUrl}/order/UpdateOrder/${Order.id}`,
       Order
     );
   }
 
   updateStatusOrder(Order: Order): Observable<ApiResponse<Order>> {
     return this.http.put<ApiResponse<Order>>(
-      `${this.apiUrl}/UpdateStatusOrder/${Order.id}`,
+      `${this.apiUrl}/order/UpdateStatusOrder/${Order.id}`,
       Order
     );
   }
 
   deleteOrder(id: string): Observable<ApiResponse<null>> {
     return this.http.delete<ApiResponse<null>>(
-      `${this.apiUrl}/DeleteOrder/${id}`
+      `${this.apiUrl}/order/DeleteOrder/${id}`
     );
   }
 }

@@ -1,7 +1,6 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { Product } from '../model/product.model';
 import { BehaviorSubject } from 'rxjs';
-import { Order } from '../../orders/model/order.model';
 
 @Injectable({
   providedIn: 'root'
