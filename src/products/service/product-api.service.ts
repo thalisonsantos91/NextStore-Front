@@ -23,7 +23,7 @@ export class ProductApiService {
   * @returns Um Observable com todos os produtos em destaque.
   */
   public SearchByHighlights(): Observable<ApiResponse<Product[]>> {
-    return this.http.get<ApiResponse<Product[]>>(`${this.apiUrl}/SearchByHighlights`);
+    return this.http.get<ApiResponse<Product[]>>(`${this.apiUrl}/product/SearchByHighlights`);
   }
 
   /**
