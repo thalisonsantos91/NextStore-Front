@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: front-ingress
+  namespace: production 
+spec:
+  ingressClassName: nginx
+  rules:    
+    - host: thalison-app.129.212.148.11.nip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: front-template-service
+                port:
+                  number: 80

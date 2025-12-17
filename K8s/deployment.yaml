@@ -17,7 +17,7 @@ spec:
       - name: front-template
         image: thalisonsantos/front-template:latest 
         ports:
-        - containerPort: 80 
+        - containerPort: 8080 
 ---
 apiVersion: v1
 kind: Service
@@ -25,10 +25,10 @@ metadata:
   name: front-template-service
   namespace: production
 spec:
+  type: ClusterIP    
   selector:
     app: front-template
   ports:
     - protocol: TCP
       port: 80       
-      targetPort: 80 
-  type: ClusterIP    
+      targetPort: 8080 
