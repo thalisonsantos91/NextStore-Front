@@ -5,6 +5,7 @@ import { Observable, map } from 'rxjs';
 import { Auth } from '../model/auth.model';
 import { ApiResponseToken } from '../../app/models/api-response-token.model';
 import { jwtDecode } from 'jwt-decode';
+import { environment } from '../../environments/environment';
 
 export interface TokenData {
   accessToken: string;
@@ -19,7 +20,7 @@ export interface TokenData {
 
 export class AuthService {
 
-  private readonly apiUrl = 'http://localhost:8084/api/auth';
+  private readonly apiUrl =  environment.apiUrl;
 
   constructor(
     private http: HttpClient,
@@ -28,7 +29,7 @@ export class AuthService {
 
   auth(auth: Auth): Observable<ApiResponseToken<Auth>> {
     return this.http.post<ApiResponseToken<Auth>>(
-      `${this.apiUrl}/Login`,
+      `${this.apiUrl}/auth/Login`,
       auth
     );
   }
@@ -36,7 +37,7 @@ export class AuthService {
 
   refreshToken(accessToken: string, refreshToken: string): Observable<TokenData> {
     return this.http.post<ApiResponseToken<TokenData>>(
-      `${this.apiUrl}/Refresh`,
+      `${this.apiUrl}/auth/Refresh`,
       { accessToken, refreshToken }
     ).pipe(
       map(res => res.data)

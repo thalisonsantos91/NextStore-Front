@@ -4,13 +4,14 @@ import { Observable } from 'rxjs';
 import { Product } from '../model/product.model';
 import { ApiResponse } from '../../app/models/api-response.model';
 import { PagedResult } from '../../app/models/api-response-pagedresult.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class ProductApiService {
-  private readonly apiUrl = 'http://localhost:8084/api/product';
+  private readonly apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 
@@ -22,7 +23,7 @@ export class ProductApiService {
   * @returns Um Observable com todos os produtos em destaque.
   */
   public SearchByHighlights(): Observable<ApiResponse<Product[]>> {
-    return this.http.get<ApiResponse<Product[]>>(`${this.apiUrl}/SearchByHighlights`);
+    return this.http.get<ApiResponse<Product[]>>(`${this.apiUrl}/product/SearchByHighlights`);
   }
 
   /**
@@ -48,28 +49,28 @@ export class ProductApiService {
     }
 
     return this.http.get<PagedResult<Product[]>>(
-      `${this.apiUrl}/GetProducts`,
+      `${this.apiUrl}/product/GetProducts`,
       { params }
     );
   }
 
   updateProduct(product: Product): Observable<ApiResponse<Product>> {
     return this.http.put<ApiResponse<Product>>(
-      `${this.apiUrl}/UpdateProduct/${product.id}`,
+      `${this.apiUrl}/product/UpdateProduct/${product.id}`,
       product
     );
   }
 
   createProduct(product: Product): Observable<ApiResponse<Product>> {
     return this.http.post<ApiResponse<Product>>(
-      `${this.apiUrl}/CreateProduct`,
+      `${this.apiUrl}/product/CreateProduct`,
       product
     );
   }
 
   deleteProduct(id: string): Observable<ApiResponse<null>> {
     return this.http.delete<ApiResponse<null>>(
-      `${this.apiUrl}/DeleteProduct/${id}`
+      `${this.apiUrl}/product/DeleteProduct/${id}`
     );
   }
 
@@ -99,14 +100,14 @@ export class ProductApiService {
        
     if (orderParamValue === '') {
       return this.http.get<PagedResult<Product[]>>(
-        `${this.apiUrl}/SearchOrdered`
+        `${this.apiUrl}/product/SearchOrdered`
       );
       
     }
     const params = new HttpParams().set(orderParamValue, 'true'); 
 
     return this.http.get<PagedResult<Product[]>>(
-      `${this.apiUrl}/SearchOrdered`,
+      `${this.apiUrl}/product/SearchOrdered`,
       { params: params }
     );
   }
